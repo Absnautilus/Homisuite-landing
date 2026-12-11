@@ -389,3 +389,43 @@ fieldset.form-step { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* Smart Inbox: modulo in arrivo, a tutta larghezza sotto la griglia 2×2 */
 .module-card--wide { grid-column: 1 / -1; min-height: 0; }
 .module-badge { display:inline-block; margin-left:8px; padding:3px 10px; border-radius:999px; background:var(--lavender); color:var(--purple-2); font-size:.72rem; font-weight:700; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; }
+
+/* Brand refresh — editorial landing and existing two-step form */
+:root{--brand-ink:#17182b;--brand-violet:#8f43ef;--brand-action:#6f36dc;--brand-lilac:#d9b3f2}
+body{background:#fff}body::before,.ambient{display:none}
+.site-header{background:#fff;backdrop-filter:none}
+.hero{background:#f5f0fa;padding:64px 0 52px;overflow:hidden}
+.hero-grid{grid-template-columns: .92fr 1.08fr;gap:32px}
+.hero h1{font-size:clamp(3rem,5.6vw,5.6rem);letter-spacing:-.065em;line-height:.98}
+.hero h1 span{color:var(--brand-action)}
+.eyebrow{background:none;padding:0;border-radius:0}
+.button-primary{background:var(--brand-action);box-shadow:none}
+.hero-chips{display:grid;gap:8px}.chip{padding:0;background:none;border:0;box-shadow:none}.chip-icon{background:none;color:var(--brand-action)}
+.hero-visual{min-height:480px;isolation:isolate}
+.hero-visual::before,.hero-visual::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.hero-visual::before{width:72%;height:88%;right:0;top:0;background:#8f43ef;border-radius:100% 0 0 0}
+.hero-visual::after{width:78%;height:45%;bottom:0;left:0;background:#d9b3f2;border-radius:100% 100% 0 0}
+.multilingual-card{display:none}
+.laptop-shell{bottom:42px;left:55px}.screen{border-color:#b9afd1;border-radius:20px;height:370px}.laptop-base{display:none}
+.phone-shell{bottom:15px}
+.section{scroll-margin-top:90px}
+#prodotto{background:#f7f3fa;padding:55px 0}
+.modules-section{background:#fff;padding:65px 0}
+.module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.module-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:180px;padding:22px;background:#f4effa;border:0;box-shadow:none;border-radius:16px}
+.module-card--wide{grid-column:span 4}.module-icon{background:transparent;width:40px;height:40px}.card-arrow{display:none}
+.cta-section{background:#fff;padding:48px 0}
+.cta-card{background:#351b4c;box-shadow:none;border-radius:22px;position:relative;isolation:isolate}
+.cta-card::before{content:"";position:absolute;inset:auto 0 0 auto;width:30%;height:50%;border-radius:100% 0 22px 0;background:#7339a4;z-index:-1;pointer-events:none}
+.early-form{background:#fff;border:1px solid #e8ddff;color:var(--navy);padding:28px;box-shadow:0 12px 40px #17182b22}
+.early-form label>span,.early-form .field>span,.early-form small,.early-form .field-hint,.form-progress-label{color:#45425c}
+.early-form label>span>.icon,.early-form .field>span>.icon{color:var(--brand-action)}
+.early-form input,.early-form select,.early-form .select-trigger{background-color:#fff;border:1px solid #c9c3d8}
+.early-form input:focus,.early-form select:focus,.early-form .select-trigger:focus-visible{outline:2px solid var(--brand-action);outline-offset:2px}
+.early-form .button-light{background:var(--brand-action);color:white}
+.early-form .button-ghost-light{color:var(--brand-action);border-color:#c9c3d8}
+.form-progress-step{background:#f0edff;color:var(--brand-action);border-color:#d9c9ff}.form-progress-step.is-active{background:var(--brand-action);color:white}.form-progress-track{background:#e8ddff}.form-progress-fill{background:var(--brand-action)}
+.early-form .checkbox-field{display:flex;color:var(--navy)}.early-form .checkbox-field input[type=checkbox]{background:#aaa3b8;border-color:#aaa3b8}.early-form .checkbox-field input[type=checkbox]:checked{background:var(--brand-action);border-color:var(--brand-action)}.early-form .checkbox-field input[type=checkbox]:checked::before{background:white}
+.cta-card .form-message{color:var(--navy)}.cta-card .form-message.is-success{color:#146138}.cta-card .form-message.is-error,.early-form .field-error{color:#a32232}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-card--wide{grid-column:span 2}.nav-wrap>.button-small{display:inline-flex;margin-left:auto}.menu-toggle{margin-left:0}}
+@media(max-width:600px){.hero{padding:38px 0}.hero-visual{min-height:350px}.module-grid{grid-template-columns:1fr}.module-card--wide{grid-column:span 1}.cta-card{padding:22px;gap:24px}.early-form{padding:18px}.nav-wrap{gap:8px}.nav-wrap>.button-small{font-size:.72rem;padding:0 8px}.brand{font-size:1.05rem}}
