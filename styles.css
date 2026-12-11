@@ -455,3 +455,18 @@ body{background:#fff}body::before,.ambient{display:none}
 @media(max-width:380px){.connected-grid{grid-template-columns:1fr}}
 
 .integration-section{background:#f1f0f8}.integration-section h2{margin:12px 0}.integration-section>.container>p{max-width:760px;line-height:1.65}.integration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 16px}.integration-grid article{background:#fff;border-radius:20px;padding:24px}.integration-grid article:nth-child(2){background:#e5d7f8}.integration-grid article:nth-child(3){background:#351b4c;color:white}.integration-grid article:nth-child(3) p,.integration-grid article:nth-child(3) small,.integration-grid article:nth-child(3) h3{color:white}.integration-grid small{font-weight:700;color:#6534cf}.integration-grid h3{margin:18px 0 8px}.integration-grid p{margin:0;line-height:1.6}@media(max-width:700px){.integration-grid{grid-template-columns:1fr;gap:12px}.integration-grid article{padding:20px}}
+
+@media(max-width:700px){
+.hero-visual{display:block;position:relative;min-height:320px;height:320px;width:100%;overflow:hidden;border-radius:20px;margin-top:8px}
+.hero-visual .laptop-shell{left:auto;right:4%;bottom:28px;width:520px;max-width:none;transform:scale(.55);transform-origin:right bottom}
+.hero-visual .phone-shell{left:3%;bottom:10px;width:170px;max-width:none;transform:scale(.55);transform-origin:left bottom}
+.hero-visual .hotel-bell{display:block;width:74px;right:3%;bottom:8px;mix-blend-mode:multiply}
+.hero-visual::before{right:4%;width:80%;height:90%;border-radius:100% 0 0 0}
+.hero-visual::after{width:90%;height:35%;border-radius:100% 100% 0 0}
+.connected-grid{grid-template-columns:1fr;gap:12px}
+.connected-grid article{display:grid;grid-template-columns:36px 1fr;column-gap:12px;border:0;border-bottom:1px solid #e5d7f8;padding:14px 0}
+.connected-grid article::before{content:"";width:28px;height:28px;background:#e5d7f8;border-radius:8px;grid-row:span 2}
+.connected-grid article h3{font-size:1.05rem;margin-bottom:4px}
+.connected-grid article p{font-size:.95rem;line-height:1.55;grid-column:2}
+}
+@media(max-width:360px){.hero-visual .laptop-shell,.hero-visual .phone-shell{transform:scale(.47)}.hero-visual{height:280px;min-height:280px}}
