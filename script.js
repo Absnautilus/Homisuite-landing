@@ -60,8 +60,8 @@ if (route && 'IntersectionObserver' in window) {
   observer.observe(route);
 }
 
-const orbit = document.querySelector('.orbit');
-const roles = orbit.querySelectorAll('button');
+const triptych = document.querySelector('.triptych');
+const roles = triptych.querySelectorAll('button');
 function showPerspective(active) {
   roles.forEach(button => {
     button.setAttribute('aria-pressed', String(button === active));
@@ -70,7 +70,7 @@ function showPerspective(active) {
 }
 roles.forEach(button => button.addEventListener('click', () => showPerspective(button)));
 showPerspective(roles[0]);
-orbit.hidden = false;
+triptych.hidden = false;
 
 // The request stages remain readable when scripting is unavailable.
 document.querySelectorAll('[data-picker]').forEach((group) => {

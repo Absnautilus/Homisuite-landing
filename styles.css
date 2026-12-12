@@ -956,16 +956,14 @@ h3 {
   width: 2.6em;
 }
 .ecosystem {
-  background: radial-gradient(
-    ellipse at 75% 50%,
-    var(--purple-soft),
-    var(--lavender) 65%
-  );
+  background: linear-gradient(180deg, var(--paper), var(--lavender));
 }
 .ecosystem-grid {
   display: grid;
-  gap: 24px;
-  align-items: center;
+  gap: clamp(22px, 3vw, 40px);
+}
+.ecosystem-grid > div:first-child {
+  display: grid;
 }
 .ecosystem h2 span,
 .intelligence h2 span {
@@ -976,58 +974,80 @@ h3 {
   color: var(--muted);
   margin-top: 12px;
 }
-.orbit {
-  position: relative;
-  width: min(100%, 500px);
-  aspect-ratio: 400/260;
-  justify-self: center;
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 14px);
 }
-.orbit svg {
-  width: 100%;
-  stroke: var(--brand-operational);
-  stroke-width: 1.4;
-}
-.orbit img,
-.orbit button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  box-shadow: var(--shadow);
-  background: var(--paper);
-}
-.orbit img {
-  top: 50%;
-  width: 23%;
-  border-radius: 50%;
-  padding: 5.5%;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-.orbit button {
-  top: 10%;
-  min-height: 44px;
-  padding: 0 clamp(14px, 2vw, 28px);
+.triptych button {
+  min-width: 0;
+  padding: 0;
   border: 0;
-  border-radius: 32px;
-  font: inherit;
-  font-weight: 600;
+  background: none;
   cursor: pointer;
+  font: inherit;
   color: var(--navy);
+  text-align: left;
+  border-bottom: 2px solid var(--border);
 }
-.orbit button:nth-of-type(2) {
-  left: 17%;
-  top: 78%;
+.triptych button[aria-pressed="true"] {
+  border-color: var(--purple);
+  color: var(--purple-2);
 }
-.orbit button:nth-of-type(3) {
-  left: 83%;
-  top: 78%;
+.still {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/5;
+  border-radius: 6px;
 }
-.orbit button[aria-pressed="true"] {
-  background: var(--purple-2);
-  color: white;
+.still::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  min-width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("/assets/ecosystem.webp") left center / 300% 100% no-repeat;
 }
-.orbit button:hover {
-  box-shadow: 0 0 0 3px var(--brand-lilac);
+.triptych button:nth-child(2) .still::before {
+  background-position: center;
+}
+.triptych button:last-child .still::before {
+  background-position: right center;
+}
+.role-title {
+  display: flex;
+  gap: clamp(4px, 1vw, 14px);
+  align-items: baseline;
+  padding: clamp(13px, 1.4vw, 20px) 0;
+  font-size: clamp(0.95rem, 2.1vw, 1.7rem);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.role-title span {
+  font-size: 0.68em;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .still::before {
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .triptych button:is(:hover, :focus-visible) .still::before {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  .perspectives article {
+    animation: appear 0.3s ease-out;
+  }
+}
+@media (min-width: 600px) {
+  .still {
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
 }
 .perspectives h3 {
   font-size: clamp(1.3rem, 2vw, 1.7rem);
@@ -1067,17 +1087,39 @@ h3 {
   font-weight: 550;
 }
 @media (min-width: 850px) {
-  .ecosystem-grid {
-    grid-template-columns: 1fr 1fr;
+  .ecosystem-grid > div:first-child {
+    grid-template-columns: 1.75fr 1fr;
     column-gap: 5%;
+    align-items: end;
   }
-  .orbit {
-    grid-column: 2;
-    grid-row: 1/3;
+  .ecosystem-grid .section-label {
+    grid-column: 1/-1;
   }
-  .perspectives {
-    min-height: 205px;
-    align-self: start;
+  .ecosystem-grid > div:first-child p {
+    margin: 0;
+    max-width: 38ch;
+    justify-self: end;
+  }
+  .still {
+    aspect-ratio: 1.25;
+  }
+  .still::before {
+    width: 100%;
+    height: auto;
+  }
+  .perspectives article {
+    display: grid;
+    grid-template-columns: 1.1fr 1.6fr auto;
+    gap: 4%;
+    align-items: start;
+    min-height: 110px;
+  }
+  .perspectives article p,
+  .perspectives article a {
+    margin-top: 0;
+  }
+  .perspectives article a {
+    align-items: baseline;
   }
 }
 .guest-home h2 span {
