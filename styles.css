@@ -1803,12 +1803,6 @@ details[open] summary::after {
   text-wrap: pretty;
 }
 .manifesto p + p { margin-top: 1em; }
-@font-face {
-  font-family: Newsreader;
-  src: url(/assets/newsreader-italic.woff2) format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
 .origin, .horizon {
   background: var(--navy);
   color: var(--paper);
@@ -1829,17 +1823,13 @@ details[open] summary::after {
   color: inherit;
   letter-spacing: -.065em;
 }
-.origin h1 span, .purpose em, .brand-values div:last-child dd {
-  font: italic 400 1.08em/1.05 Newsreader, Georgia, serif;
-  letter-spacing: -.045em;
-}
 .origin h1 span { display: block; color: var(--brand-lilac); margin-top: .1em; }
 .origin p { max-width: 46ch; }
 .chapter, .brand-values dl { display: grid; gap: 32px; }
 .chapter p, .brand-values dd { color: var(--muted); }
 .purpose { background: var(--lavender); text-align: center; }
-.purpose h2 { font-size: clamp(2.5rem, 6vw, 5.6rem); }
-.purpose em { color: var(--purple-2); }
+.purpose h2 { font-size: clamp(2rem, 4.7vw, 4.35rem); }
+.purpose h2 span { color: var(--purple-2); }
 .purpose p { margin: 24px auto 0; }
 .brand-values dl { margin: 44px 0 0; counter-reset: principle; }
 .brand-values dl > div {
@@ -1858,20 +1848,77 @@ details[open] summary::after {
 }
 .brand-values dd { margin: 10px 0 0; line-height: 1.55; max-width: 48ch; }
 .brand-values div:last-child { grid-column: 1/-1; }
-.brand-values div:last-child dd {
-  font-size: clamp(1.8rem, 3.3vw, 3rem);
-  max-width: 37ch;
-  color: var(--purple-2);
-  margin-top: 24px;
-}
 .horizon { background: radial-gradient(ellipse at 100% 125%, var(--purple-2), transparent 65%), var(--navy); }
-.horizon h2 { color: inherit; max-width: 24ch; margin-bottom: 32px; }
-.horizon .button { margin-top: 32px; }
+.horizon h2 { color: inherit; max-width: 26ch; }
+.horizon .button { margin-top: 40px; }
+.pillars {
+  --thread: var(--brand-lilac);
+  position: relative;
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+  padding-left: 32px;
+}
+.pillar { position: relative; }
+.pillar::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--thread);
+  box-shadow: 0 0 0 5px #d9b3f224, 0 0 24px var(--purple);
+}
+.pillars::before {
+  content: "";
+  position: absolute;
+  inset: 10px auto 0 5px;
+  width: 2px;
+  background: linear-gradient(var(--brand-lilac), var(--purple), transparent);
+}
+.pillar h3 {
+  color: var(--paper);
+  font-size: clamp(1.62rem, 3.2vw, 2.85rem);
+  line-height: 1.08;
+}
+.pillar h3 span { display: block; color: var(--brand-lilac); font-size: .75em; margin-top: .18em; }
+.pillar p { margin-top: 16px; color: var(--lavender); font-size: 1rem; }
+.threads { display: none; }
 @media (min-width: 760px) {
-  .origin::before { mask-position: right -6vw bottom -7vw; mask-size: min(38vw, 600px) auto; opacity: .54; }
-  .origin h1 { font-size: min(7.4vw, 7rem); max-width: 15ch; }
+  .origin::before { mask-position: right -7vw bottom -7vw; mask-size: min(36vw, 600px) auto; opacity: .48; }
+  .origin h1 { font-size: min(7vw, 6.5rem); max-width: 18ch; }
   .chapter, .brand-values dl { grid-template-columns: 1fr 1fr; column-gap: 8%; row-gap: 52px; }
 }
+@media (min-width: 960px) {
+  .pillars { grid-template-columns: repeat(3, 1fr); gap: 0; padding: 120px 0 0; text-align: center; }
+  .pillars::before { display: none; }
+  .pillar { padding: 0 6%; }
+  .pillar::before { left: calc(50% - 5px); top: -103px; }
+  .threads { display: block; position: absolute; width: 100%; height: 140px; top: 0; fill: none; }
+  .threads path { stroke: var(--thread); stroke-width: 1.5; opacity: .65; }
+  .threads path:nth-child(2) { stroke: #bc87ff; }
+  .threads path:last-child { stroke: #a86cff; }
+  .horizon { text-align: center; }
+  .horizon h2 { margin-inline: auto; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .origin h1 span { animation: appear .65s var(--ease-out); }
+  .origin h1 span { animation: rise .75s var(--ease-out); }
+  .origin::before { animation: unfold 1s var(--ease-out); }
+  .purpose.in-view h2, .pillar.in-view, .brand-values .in-view {
+    animation: rise .72s var(--ease-out) both;
+  }
+  .in-view .threads path { animation: draw 1.3s var(--ease-out) both; }
+  .pillar.in-view:nth-child(3), .in-view path:nth-child(2) { animation-delay: .14s; }
+  .pillar.in-view:nth-child(4), .in-view path:nth-child(3) { animation-delay: .28s; }
+  .pillar h3, .threads path { transition: transform .4s var(--ease-out), opacity .35s, stroke-width .35s; }
+  .pillar:hover h3 { transform: translateY(-5px); }
+  .pillars:has(.pillar:hover) path { opacity: .22; }
+  .pillars:has(.pillar:nth-child(2):hover) path:first-child,
+  .pillars:has(.pillar:nth-child(3):hover) path:nth-child(2),
+  .pillars:has(.pillar:nth-child(4):hover) path:last-child { opacity: 1; stroke-width: 3; }
+  @keyframes rise { from { opacity: .4; transform: translateY(18px); } }
+  @keyframes unfold { from { transform: translateX(6%); opacity: .05; } }
+  @keyframes draw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 1; } }
 }
