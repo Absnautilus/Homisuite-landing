@@ -1804,51 +1804,21 @@ details[open] summary::after {
 }
 .manifesto p + p { margin-top: 1em; }
 .origin {
-  position: relative;
-  isolation: isolate;
   color: var(--paper);
-  background: var(--navy);
+  background: radial-gradient(ellipse at 86% 135%, var(--purple-2), transparent 58%), var(--navy);
 }
-.origin img {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: 100%;
-  height: 74vw;
-  object-fit: cover;
-  mask-image: linear-gradient(black 35%, rgb(0 0 0 / 26%) 70%, transparent);
-}
-.origin .container { padding-top: 39vw; }
 .origin h1 {
-  font-size: clamp(2.55rem, 8vw, 6.4rem);
+  font-size: clamp(2.5rem, 9.5vw, 7.8rem);
   color: inherit;
   letter-spacing: -.065em;
-  max-width: 14ch;
 }
 .origin h1 span { display: block; color: var(--brand-lilac); }
-.origin p { max-width: 39ch; margin-top: 28px; }
-.chapter, .principles ol { display: grid; gap: 32px; }
+.origin p { max-width: 52ch; margin-top: 32px; }
+.chapter { display: grid; gap: 32px; }
 .purpose { background: var(--lavender); text-align: center; }
 .purpose h2, .horizon h2 { font-size: clamp(2.3rem, 6vw, 5.7rem); }
 .purpose p { margin: 24px auto 0; }
-.principles ol {
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: value;
-}
-.principles li {
-  border-top: 1px solid var(--brand-lilac);
-  padding-top: 22px;
-  counter-increment: value;
-}
-.principles li::before {
-  content: counter(value, decimal-leading-zero);
-  color: var(--purple-2);
-  font-weight: 600;
-}
-.principles h3 { margin: 20px 0 12px; }
-.principles p, .chapter p { color: var(--muted); }
+.chapter p { color: var(--muted); }
 .horizon {
   background: radial-gradient(ellipse at 100% 120%, var(--purple-2), transparent 65%), var(--navy);
   color: var(--paper);
@@ -1856,15 +1826,8 @@ details[open] summary::after {
 .horizon h2 { color: inherit; max-width: 22ch; }
 .horizon p { margin: 28px 0; }
 @media (min-width: 760px) {
-  .origin img {
-    width: 62%;
-    height: 100%;
-    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 28%) 24%, black 49%);
-  }
-  .origin .container { padding-top: 0; }
-  .origin h1 { width: 54%; font-size: min(6.1vw, 5.7rem); }
-  .origin p { width: 45%; }
-  .chapter, .principles ol { grid-template-columns: 1fr 1fr; column-gap: 8%; }
+  .chapter { grid-template-columns: 1fr 1fr; column-gap: 8%; }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   .origin h1 span { animation: appear .65s var(--ease-out); }
