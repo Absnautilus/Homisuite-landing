@@ -486,3 +486,42 @@ body{background:#fff}body::before,.ambient{display:none}
 .intro-grid{grid-template-columns:minmax(0,1fr)}.intro-grid>*{grid-column:1}
 }
 @media(max-width:360px){.hero-visual .laptop-shell{transform:scale(.44)}.hero-visual .phone-shell{transform:scale(.42)}}
+
+/* Mobile-first composition: device artwork uses a fixed design coordinate system,
+   scaled by its actual container width, rather than viewport-dependent cropping. */
+@media(max-width:700px){
+.site-header .nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:8px}
+.hero.section{padding:24px 0 18px}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.hero-copy .eyebrow{font-size:.68rem;letter-spacing:.08em}
+.hero-copy h1{font-size:clamp(2.35rem,10vw,3.4rem);line-height:1.04;margin:12px 0}
+.hero-copy .hero-lead{font-size:1rem;line-height:1.5;margin:0 0 16px}
+.hero-copy .origin-line{display:none}
+.hero-actions{display:flex;flex-direction:column;gap:8px;margin:0}
+.hero-actions .button-primary{width:100%;min-height:48px}
+.hero-actions .button-secondary{order:2;background:transparent;border:0;box-shadow:none;min-height:40px;padding:8px;color:#6534cf}
+.hero-chips{display:none}
+.hero-visual{container-type:inline-size;width:100%;height:auto;min-height:0;aspect-ratio:1.36;overflow:hidden;margin:4px 0 0;isolation:isolate}
+.hero-visual::before{inset:8% 2% 8% 7%;transform:rotate(-12deg);border-radius:48%;background:#e5d7f8}
+.hero-visual .multilingual-card{display:none}
+.hero-visual .laptop-shell{width:520px;max-width:none;right:2%;left:auto;bottom:15%;transform:scale(.49);transform:scale(calc(76cqw / 520px));transform-origin:right bottom}
+.hero-visual .phone-shell{width:170px;max-width:none;left:2%;bottom:4%;transform:scale(.44);transform:scale(calc(22cqw / 170px));transform-origin:left bottom}
+.hero-visual .hotel-bell{width:19%;right:2%;bottom:2%;background:none}
+.hero-visual .hotel-bell svg{visibility:visible}
+.module-grid,.connected-grid,.integration-grid,.steps-grid{grid-template-columns:minmax(0,1fr)}
+.module-card--wide{grid-column:auto}
+.module-card{min-height:0;padding:16px;gap:12px}
+.connected-flow{grid-template-columns:1fr;gap:8px}
+.connected-flow>div{display:flex;align-items:center;gap:14px;padding:14px}
+.connected-grid article{grid-template-columns:1fr;padding:16px 0}
+.connected-grid article::before{display:none}
+.connected-grid article p{grid-column:1}
+.integration-grid article{padding:18px}
+.section:not(.hero){padding-block:36px}
+.section h2{font-size:clamp(1.65rem,6.8vw,2.2rem);line-height:1.16}
+.cta-card,.benefits-grid,.intro-grid{grid-template-columns:minmax(0,1fr)}
+#earlyFormStep1.is-active{grid-template-columns:1fr}
+#earlyFormStep1 .button{width:100%}
+}
+@media(max-width:700px){@supports not (transform:scale(calc(76cqw / 520px))){.hero-visual .laptop-shell{transform:scale(.45)}.hero-visual .phone-shell{transform:scale(.39)}}}
+@media(max-width:360px){.hero-visual .laptop-shell{transform:scale(.39)}.hero-visual .phone-shell{transform:scale(.34)}}
