@@ -470,3 +470,19 @@ body{background:#fff}body::before,.ambient{display:none}
 .connected-grid article p{font-size:.95rem;line-height:1.55;grid-column:2}
 }
 @media(max-width:360px){.hero-visual .laptop-shell,.hero-visual .phone-shell{transform:scale(.47)}.hero-visual{height:280px;min-height:280px}}
+
+@media(max-width:700px){
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.hero-copy{min-width:0}.hero-copy h1{font-size:clamp(2.4rem,9.5vw,3.5rem);line-height:1.04;letter-spacing:-.055em}
+.hero-visual{height:clamp(250px,82vw,340px);min-height:clamp(250px,82vw,340px);overflow:visible;isolation:isolate}
+.hero-visual::before{inset:12% 2% 5% 10%;width:auto;height:auto;border-radius:48% 52% 48% 52%;transform:rotate(-17deg);background:#d9b3f2}
+.hero-visual::after{display:none}
+.hero-visual .laptop-shell{right:4%;bottom:26px;transform:scale(.52);transform-origin:right bottom}
+.hero-visual .phone-shell{left:1%;bottom:12px;transform:scale(.48);transform-origin:left bottom}
+.hero-visual .hotel-bell{display:block;background:none;mix-blend-mode:normal;width:70px;bottom:8px;right:1%;aspect-ratio:auto}
+.hero-visual .hotel-bell svg{visibility:visible}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px 14px}.hero-chips .chip{padding:0;font-size:.78rem}
+.hero-actions{display:grid;grid-template-columns:1fr}
+.intro-grid{grid-template-columns:minmax(0,1fr)}.intro-grid>*{grid-column:1}
+}
+@media(max-width:360px){.hero-visual .laptop-shell{transform:scale(.44)}.hero-visual .phone-shell{transform:scale(.42)}}
