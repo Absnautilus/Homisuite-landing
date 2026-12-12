@@ -55,6 +55,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#top">Vai al contenuto</a>
 
   <header class="site-header">
     <div class="container nav-wrap">
@@ -64,10 +65,10 @@
       </a>
 
       <nav id="navigation" class="nav-links" aria-label="Navigazione principale">
-        <a href="#prodotto">Prodotto</a>
+        <a href="#prodotto">In hotel</a>
         <a href="#moduli">Moduli</a>
-        <a href="#come-funziona">Come funziona</a>
-        <a href="#perche">Vantaggi</a>
+        <a href="#come-funziona">Integrazioni</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="EN – English">EN</a>
@@ -79,223 +80,593 @@
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero section">
+  <main id="top" tabindex="-1">
+    <section class="section hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">HOTEL OPERATIONS, CONNECTED</span>
-          <h1>Make room<br>for <span>hospitality.</span></h1>
-          <p class="hero-lead">Moduli integrati, comunicazioni più semplici e collaborazione in tempo reale. Un’unica piattaforma intuitiva per l’operatività del tuo hotel.</p>
-          <p class="origin-line">Creata da chi lavora in hotel, per chi lavora in hotel.</p>
-
+        <div>
+          <h1 lang="en">
+            Make room
+            <br />
+            for
+            <span>hospitality.</span>
+          </h1>
+          <p class="lead">Meno tempo a coordinare. Più tempo per accogliere.</p>
+          <p>
+            Homisuite riunisce richieste, turni e prenotazioni. Così puoi dedicare più attenzione a chi hai davanti.
+          </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#early-access">Richiedi accesso anticipato <svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-            <a class="button button-secondary" href="#moduli">Scopri i moduli</a>
-          </div>
-
-          <div class="hero-chips" aria-label="Punti di forza">
-            <div class="chip"><span class="chip-icon"><svg class="icon icon-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M12 6h.01" /><path d="M16 10h.01" /><path d="M16 14h.01" /><path d="M16 6h.01" /><path d="M8 10h.01" /><path d="M8 14h.01" /><path d="M8 6h.01" /><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" /><rect x="4" y="2" width="16" height="20" rx="2" /></svg></span><span>Pensata per hotel indipendenti</span></div>
-            <div class="chip"><span class="chip-icon"><svg class="icon icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg></span><span>Setup semplice</span></div>
-            <div class="chip"><span class="chip-icon"><svg class="icon icon-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span><span>Staff multilingue</span></div>
+            <a class="button button-primary" href="#early-access">
+              Richiedi l’accesso
+              <svg
+                class="icon icon-arrow-right"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#prodotto">Guarda un esempio ↓</a>
           </div>
         </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <img class="hotel-bell" width="600" height="548" src="/assets/bell.webp" alt="">
-
-          <div class="laptop-shell">
-            <div class="screen">
-              <aside class="mock-sidebar">
-                <div class="mock-brand"><img src="/assets/brand/mark-dark.svg" alt=""><span>homisuite</span></div>
-                <div class="mock-nav active">Home</div>
-                <div class="mock-nav">Housekeeping</div>
-                <div class="mock-nav">Turni</div>
-                <div class="mock-nav">Transfer</div>
-                <div class="mock-nav">Team</div>
-                <div class="mock-nav">Impostazioni</div>
-              </aside>
-
-              <div class="mock-main">
-                <div class="mock-topbar">
-                  <div>
-                    <small>Home</small>
-                    <h3>Benvenuto!</h3>
-                  </div>
-                  <div class="mock-avatar">AM</div>
+        <div class="welcome">
+          <img
+            class="people"
+            src="/assets/welcome.webp"
+            srcset="/assets/welcome-sm.webp 640w, /assets/welcome.webp 1200w"
+            sizes="(min-width:900px) 46vw, 90vw"
+            fetchpriority="high"
+            alt="Un sorriso tra la receptionist e un’ospite al check-in"
+          />
+          <div class="message">
+            <img src="/assets/bell.webp" alt="" />
+            <div>
+              <small>Camera 204 · Reception</small>
+              Bentornata, Anna!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section examples" id="prodotto">
+      <div class="container">
+        <span class="section-label">Una giornata in hotel</span>
+        <h2>I dettagli che fanno sentire a casa.</h2>
+        <div data-picker>
+          <div class="picker" hidden role="group" aria-label="Scegli un esempio">
+            <button type="button" aria-controls="story-0" aria-pressed="true">
+              <svg
+                class="icon icon-car"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"
+                />
+                <circle cx="7" cy="17" r="2" />
+                <path d="M9 17h6" />
+                <circle cx="17" cy="17" r="2" />
+              </svg>
+              Transfer
+            </button>
+            <button type="button" aria-controls="story-1" aria-pressed="false">
+              <svg
+                class="icon icon-cloche"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 19h20M4 16a8 8 0 0 1 16 0ZM12 8V5m-2 0h4" />
+              </svg>
+              Room service
+            </button>
+            <button type="button" aria-controls="story-2" aria-pressed="false">
+              <svg
+                class="icon icon-message-square"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Guest Requests
+            </button>
+            <button type="button" aria-controls="story-3" aria-pressed="false">
+              <svg
+                class="icon icon-utensils"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+              Ristoranti
+            </button>
+            <button type="button" aria-controls="story-4" aria-pressed="false">
+              <svg
+                class="icon icon-calendar-days"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 2v3" />
+                <path d="M16 2v3" />
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M8 13h.01" />
+                <path d="M12 13h.01" />
+                <path d="M16 13h.01" />
+                <path d="M8 17h.01" />
+                <path d="M12 17h.01" />
+                <path d="M16 17h.01" />
+              </svg>
+              Turni
+            </button>
+          </div>
+          <div aria-live="polite">
+            <article class="story" id="story-0">
+              <h3>«Partiamo alle sei. Potete prenotare un’auto con seggiolino?»</h3>
+              <div class="contrast">
+                <div>
+                  <strong>Senza homisuite</strong>
+                  <p>
+                    La richiesta è in chat. Il turno del mattino trova l’orario, ma il seggiolino era in un altro
+                    messaggio.
+                  </p>
                 </div>
-
-                <div class="mock-kpis">
-                  <article><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg></span><strong>12</strong><small>Richieste attive</small></article>
-                  <article><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><strong>28</strong><small>Ospiti in struttura</small></article>
-                  <article><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></span><strong>5</strong><small>Turni da coprire</small></article>
-                  <article><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></span><strong>3</strong><small>Transfer programmati</small></article>
-                </div>
-
-                <div class="mock-list">
-                  <div class="list-header"><strong>Richieste recenti</strong><span>Vedi tutte →</span></div>
-                  <div class="mock-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></span><div><strong>Transfer aeroporto</strong><small>Camera 101 · 2 ospiti</small></div><time>10:24</time><span class="status wait">Richiesta</span></div>
-                  <div class="mock-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /></svg></span><div><strong>Asciugamani extra</strong><small>Camera 204 · 1 ospite</small></div><time>09:47</time><span class="status prog">In corso</span></div>
-                  <div class="mock-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg></span><div><strong>Cambio lenzuola</strong><small>Camera 118</small></div><time>09:12</time><span class="status off">Annullata</span></div>
-                  <div class="mock-row"><span class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span><div><strong>Late check-out</strong><small>Camera 117 · 1 ospite</small></div><time>08:50</time><span class="status done">Completata</span></div>
+                <div class="solution">
+                  <strong>Con homisuite</strong>
+                  <p>
+                    La reception registra orario, camera e seggiolino nella stessa corsa. Chi entra in turno sa
+                    cosa verificare con l’autista.
+                  </p>
+                  <blockquote>«È tutto confermato, anche il seggiolino. Buon viaggio!»</blockquote>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="phone-shell">
-            <div class="phone-notch"></div>
-            <div class="phone-content">
-              <div class="phone-brand"><img src="/assets/brand/mark.svg" alt=""><span>homisuite</span></div>
-              <h3>Ciao 👋</h3>
-              <p>Qui trovi tutto ciò che ti serve per una giornata perfetta.</p>
-              <div class="phone-item">Home <span>›</span></div>
-              <div class="phone-item">Housekeeping <span>›</span></div>
-              <div class="phone-item">Turni <span>›</span></div>
-              <div class="phone-item">Transfer <span>›</span></div>
-              <div class="phone-item">Team <span>›</span></div>
-              <div class="phone-item">Impostazioni <span>›</span></div>
-            </div>
+            </article>
+            <article class="story" id="story-1">
+              <h3>«Possiamo fare colazione in camera prima del treno?»</h3>
+              <div class="contrast">
+                <div>
+                  <strong>Senza homisuite</strong>
+                  <p>La cucina sa cosa preparare. L’orario di partenza è rimasto sul foglio alla reception.</p>
+                </div>
+                <div class="solution">
+                  <strong>Con homisuite</strong>
+                  <p>
+                    Il team legge la richiesta per la 204 con l’orario di consegna e la segna come completata
+                    quando il vassoio arriva.
+                  </p>
+                  <blockquote>«Ecco la colazione. Avete ancora mezz’ora per godervela.»</blockquote>
+                </div>
+              </div>
+            </article>
+            <article class="story" id="story-2">
+              <h3>«La nostra bambina dorme. Potete passare più tardi?»</h3>
+              <div class="contrast">
+                <div>
+                  <strong>Senza homisuite</strong>
+                  <p>La reception prende nota, ma la collega al piano ha già iniziato il giro.</p>
+                </div>
+                <div class="solution">
+                  <strong>Con homisuite</strong>
+                  <p>
+                    La reception aggiunge alla richiesta della camera 204 un orario concordato. La collega al
+                    piano può organizzare il giro.
+                  </p>
+                  <blockquote>«Passiamo dopo le quattro. Buon riposo!»</blockquote>
+                </div>
+              </div>
+            </article>
+            <article class="story" id="story-3">
+              <h3>«È il nostro anniversario. C’è un tavolo in terrazza?»</h3>
+              <div class="contrast">
+                <div>
+                  <strong>Senza homisuite</strong>
+                  <p>La prenotazione è confermata, ma la preferenza per la terrazza è rimasta in una mail.</p>
+                </div>
+                <div class="solution">
+                  <strong>Con homisuite</strong>
+                  <p>
+                    Il team ritrova la preferenza insieme alla prenotazione e verifica il tavolo con il ristorante
+                    prima di dare conferma.
+                  </p>
+                  <blockquote>«Vi aspettiamo in terrazza al tramonto. Buon anniversario!»</blockquote>
+                </div>
+              </div>
+            </article>
+            <article class="story" id="story-4">
+              <h3>«Domani arriva il gruppo. Chi mi affianca al check-in?»</h3>
+              <div class="contrast">
+                <div>
+                  <strong>Senza homisuite</strong>
+                  <p>Due colleghi si sono scambiati il turno. Alla reception è rimasta la vecchia stampa.</p>
+                </div>
+                <div class="solution">
+                  <strong>Con homisuite</strong>
+                  <p>
+                    Nel calendario condiviso il responsabile aggiorna il cambio. Chi accoglie il gruppo vede
+                    subito con chi preparare le chiavi.
+                  </p>
+                  <blockquote>«Ci sono io. Ti aiuto a dare il benvenuto a tutti.»</blockquote>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="prodotto" class="section section-tight">
-      <div class="container intro-grid">
-        <img class="reception" src="/assets/reception.webp" srcset="/assets/reception-small.webp 640w, /assets/reception.webp 1440w" sizes="(min-width: 760px) 42vw, 100vw" width="1440" height="960" loading="lazy" alt="">
+    <section class="section" id="moduli">
+      <div class="container modules">
+        <span class="section-label">I moduli</span>
+        <h2>Da dove vuoi iniziare?</h2>
+        <div data-picker>
+          <div class="picker" hidden role="group" aria-label="Scegli un esempio">
+            <button type="button" aria-controls="module-0" aria-pressed="true">
+              <svg
+                class="icon icon-message-square"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Guest Requests
+            </button>
+            <button type="button" aria-controls="module-1" aria-pressed="false">
+              <svg
+                class="icon icon-car"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"
+                />
+                <circle cx="7" cy="17" r="2" />
+                <path d="M9 17h6" />
+                <circle cx="17" cy="17" r="2" />
+              </svg>
+              Transfer
+            </button>
+            <button type="button" aria-controls="module-2" aria-pressed="false">
+              <svg
+                class="icon icon-utensils"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                <path d="M7 2v20" />
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+              </svg>
+              Ristoranti
+            </button>
+            <button type="button" aria-controls="module-3" aria-pressed="false">
+              <svg
+                class="icon icon-calendar-days"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 2v3" />
+                <path d="M16 2v3" />
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M8 13h.01" />
+                <path d="M12 13h.01" />
+                <path d="M16 13h.01" />
+                <path d="M8 17h.01" />
+                <path d="M12 17h.01" />
+                <path d="M16 17h.01" />
+              </svg>
+              Shift Planner
+            </button>
+            <button type="button" aria-controls="module-4" aria-pressed="false">
+              <svg
+                class="icon icon-mail"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              Smart Inbox
+            </button>
+          </div>
+          <div aria-live="polite">
+            <article class="module" id="module-0">
+              <div>
+                <span class="status">Disponibile</span>
+                <h3>Richieste degli ospiti</h3>
+                <p>Assegna ogni richiesta a un collega e seguila fino alla consegna.</p>
+              </div>
+              <div class="sample">
+                <strong>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Camera 204
+                </strong>
+                <ul>
+                  <li>
+                    <div>
+                      <b>Culla in camera</b>
+                      <small>Prima delle 15:00</small>
+                    </div>
+                    <span>In corso</span>
+                  </li>
+                  <li>
+                    <div>
+                      <b>Cuscino extra</b>
+                      <small>Piano 2</small>
+                    </div>
+                    <span>Consegnato</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="module" id="module-1">
+              <div>
+                <span class="status">Disponibile</span>
+                <h3>Transfer</h3>
+                <p>Riunisci orari, passeggeri e preferenze in una sola prenotazione.</p>
+              </div>
+              <div class="sample">
+                <strong>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Partenze di domani
+                </strong>
+                <ul>
+                  <li>
+                    <div>
+                      <b>Hotel → Aeroporto</b>
+                      <small>06:00 · Seggiolino</small>
+                    </div>
+                    <span>Confermato</span>
+                  </li>
+                  <li>
+                    <div>
+                      <b>Hotel → Stazione</b>
+                      <small>08:30 · 2 persone</small>
+                    </div>
+                    <span>Da verificare</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="module" id="module-2">
+              <div>
+                <span class="status">Disponibile</span>
+                <h3>Ristoranti ed esperienze</h3>
+                <p>
+                  Conserva i dettagli che fanno sentire un ospite atteso, dal tavolo preferito alle occasioni
+                  speciali.
+                </p>
+              </div>
+              <div class="sample">
+                <strong>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Questa sera
+                </strong>
+                <ul>
+                  <li>
+                    <div>
+                      <b>Terrazza</b>
+                      <small>19:30 · Anniversario</small>
+                    </div>
+                    <span>Confermato</span>
+                  </li>
+                  <li>
+                    <div>
+                      <b>Degustazione</b>
+                      <small>20:00 · 4 persone</small>
+                    </div>
+                    <span>In attesa</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="module" id="module-3">
+              <div>
+                <span class="status">Disponibile</span>
+                <h3>Turni</h3>
+                <p>Pianifica presenze e cambi con un calendario che il team può consultare insieme.</p>
+              </div>
+              <div class="sample">
+                <strong>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Reception · Lunedì
+                </strong>
+                <ul>
+                  <li>
+                    <div>
+                      <b>Sofia</b>
+                      <small>07:00 – 15:00</small>
+                    </div>
+                    <span>Mattina</span>
+                  </li>
+                  <li>
+                    <div>
+                      <b>Luca</b>
+                      <small>15:00 – 23:00</small>
+                    </div>
+                    <span>Pomeriggio</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="module" id="module-4">
+              <div>
+                <span class="status">In sviluppo</span>
+                <h3>Smart Inbox</h3>
+                <p>
+                  Stiamo lavorando a bozze di risposta che riprendono i dettagli delle richieste ricevute via
+                  email.
+                </p>
+              </div>
+              <div class="sample">
+                <strong>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Anteprima · Posta
+                </strong>
+                <ul>
+                  <li>
+                    <div>
+                      <b>Auto per domani</b>
+                      <small>Camera 204</small>
+                    </div>
+                    <span>Richiesta</span>
+                  </li>
+                  <li>
+                    <div>
+                      <b>Conferma partenza</b>
+                      <small>Da rileggere</small>
+                    </div>
+                    <span>Bozza</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <small>Anteprime illustrative con dati di esempio.</small>
+      </div>
+    </section>
+    <section class="section links" id="come-funziona">
+      <div class="container pair">
+        <img src="/assets/objects.webp" loading="lazy" alt="" />
         <div>
-          <span class="section-label">COS’È HOMISUITE</span>
-          <h2>Un unico spazio per il lavoro quotidiano dell’hotel.</h2>
-        </div>
-        <div class="intro-copy">
-          <p>homisuite riunisce attività operative, richieste degli ospiti, turni, transfer e prenotazioni in un ambiente condiviso. L’obiettivo è semplice: ridurre passaggi inutili, messaggi sparsi e informazioni perse tra un reparto e l’altro.</p>
-          <p>È progettata per essere immediata anche in team internazionali: meno attrito nell’uso quotidiano, più chiarezza su cosa fare e chi se ne sta occupando.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="moduli" class="section modules-section">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <span class="section-label">I MODULI</span>
-            <h2>Cosa include homisuite</h2>
-          </div>
-          <p>Tutto ciò che serve per coordinare l’operatività quotidiana in hotel, in un unico spazio condiviso.</p>
-        </div>
-
-        <div class="module-grid">
-          <article class="module-card reveal">
-            <div class="module-icon"><svg class="icon icon-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></div>
-            <div><h3>Shift Planner <span class="availability">Disponibile</span></h3><p>Turni, disponibilità e cambi in un unico calendario condiviso.</p></div>
-          </article>
-          <article class="module-card reveal">
-            <div class="module-icon"><svg class="icon icon-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></div>
-            <div><h3>Guest Requests <span class="availability">Disponibile</span></h3><p>Le richieste degli ospiti arrivano al team giusto, senza passaggi confusi.</p></div>
-          </article>
-          <article class="module-card reveal">
-            <div class="module-icon"><svg class="icon icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg></div>
-            <div><h3>Restaurants & Experiences <span class="availability">Disponibile</span></h3><p>Prenotazioni di ristoranti, attività ed esperienze gestite in modo semplice.</p></div>
-          </article>
-          <article class="module-card reveal">
-            <div class="module-icon"><svg class="icon icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></div>
-            <div><h3>Transfer <span class="availability">Disponibile</span></h3><p>Pickup, driver e corse operative senza messaggi sparsi.</p></div>
-          </article>
-          <article class="module-card module-card--wide reveal">
-            <div class="module-icon"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></div>
-            <div><h3>Smart Inbox <span class="module-badge">In sviluppo</span></h3><p>Le email degli ospiti diventano bozze di risposta pronte, con richieste, transfer e prenotazioni già impostate.</p></div>
-          </article>
+          <span class="section-label">Integrazioni</span>
+          <h2>Una richiesta, un unico filo.</h2>
+          <p>
+            Oggi il team può registrare la corsa e ritrovare le note al cambio turno. Il prossimo passo è
+            condividere gli stessi dettagli con chi guida e con chi viaggia.
+          </p>
+          <ol class="route">
+            <li>
+              Richieste e prenotazioni
+              <small>Disponibili</small>
+            </li>
+            <li>
+              Partner e messaggi automatici
+              <small>In sviluppo</small>
+            </li>
+            <li>
+              Sincronizzazione PMS
+              <small>In sviluppo</small>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
-
-    <section class="section connected-section">
-      <div class="container journey">
+    <section class="section" id="perche">
+      <div class="container pair">
         <div>
-          <span class="section-label">UN ESEMPIO IN HOTEL</span>
-          <h2>Un transfer, dalla richiesta alla conferma.</h2>
-          <p>L’ospite scrive alla reception. Il team registra la corsa una sola volta e riutilizza i dati per coordinarsi con l’autista e rispondere all’ospite.</p>
+          <span lang="en" class="section-label">The human touch</span>
+          <h2>Il turno cambia. L’attenzione resta.</h2>
+          <p>
+            Chi apre la reception all’alba non era qui ieri sera. Ma sa già che Anna parte presto e che le serve un
+            seggiolino. Può salutarla per nome e dirle che è tutto pronto.
+          </p>
+          <strong>Creata da chi lavora in hotel, per chi lavora in hotel.</strong>
         </div>
-        <ol class="journey-steps">
-          <li><strong>Ospite</strong><p>«Domani alle 8 possiamo avere un’auto per l’aeroporto?»</p></li>
-          <li><strong>Reception</strong><p>Transfer · Camera 204 · 2 persone</p></li>
-          <li><strong>Autista</strong><p>Corsa accettata · Partenza dall’hotel</p></li>
-          <li><strong>Conferma all’ospite</strong><p>«L’auto vi aspetterà alle 8 davanti all’hotel.»</p></li>
-        </ol>
-        <p class="journey-note">Esempio di flusso. Invio ai partner, messaggi automatici e sincronizzazione PMS sono in sviluppo.</p>
+        <img
+          class="reception"
+          src="/assets/reception.webp"
+          srcset="/assets/reception-small.webp 640w, /assets/reception.webp 1440w"
+          sizes="(min-width:900px) 45vw, 90vw"
+          height="960"
+          width="1440"
+          loading="lazy"
+          alt=""
+        />
       </div>
     </section>
-
-    <section class="section integration-section">
-      <div class="container">
-        <span class="section-label">FLEXIBLE BY DESIGN</span>
-        <h2>Inizia semplice. Evolvi quando vuoi.</h2>
-        <p>
-          Homisuite è progettata per adattarsi al livello di digitalizzazione del tuo hotel, senza obbligarti a
-          sostituire il PMS o a integrare tutti i sistemi fin dal primo giorno.
-        </p>
-        <div class="integration-grid">
-          <article>
-            <small>01 · Manuale</small>
-            <span class="phase">Disponibile</span>
-            <h3>Pronto a partire.</h3>
-            <p>Utilizzo autonomo dei moduli, senza necessità di integrare il PMS.</p>
-          </article>
-          <article>
-            <small>02 · Assistito</small>
-            <span class="phase">In sviluppo</span>
-            <h3>Meno operazioni ripetitive.</h3>
+    <section class="section" id="faq">
+      <div class="container pair">
+        <h2>Domande frequenti</h2>
+        <div>
+          <details>
+            <summary>Serve un PMS per iniziare?</summary>
             <p>
-              Importazioni e automazioni per ridurre l’inserimento manuale, mantenendo il controllo dello staff.
+              No. Puoi usare i moduli in autonomia e inserire i dati a mano. La sincronizzazione con i PMS è in
+              sviluppo e dipenderà dal sistema utilizzato.
             </p>
-          </article>
-          <article>
-            <small>03 · PMS</small>
-            <span class="phase">In sviluppo</span>
-            <h3>Un ecosistema connesso.</h3>
-            <p>Integrazione con PMS e sistemi compatibili per sincronizzare dati e flussi operativi.</p>
-          </article>
+          </details>
+          <details>
+            <summary>Posso partire da un solo modulo?</summary>
+            <p>
+              Sì. Puoi iniziare dalle richieste degli ospiti, per esempio, e aggiungere turni, transfer o
+              prenotazioni quando servono.
+            </p>
+          </details>
+          <details>
+            <summary>I partner ricevono già le conferme automatiche?</summary>
+            <p>
+              La condivisione automatica con autisti e ristoranti è in sviluppo. Oggi il team può registrare la
+              prenotazione e verificare la conferma direttamente con il partner.
+            </p>
+          </details>
+          <details>
+            <summary>Cosa succede dopo la richiesta di accesso?</summary>
+            <p>
+              Riceviamo i dati del tuo hotel per valutare con te l’accesso anticipato. Puoi inviare la richiesta
+              anche senza iscriverti alle comunicazioni commerciali.
+            </p>
+          </details>
         </div>
-        <p class="development-note">
-          I livelli descrivono l’architettura prevista del prodotto. Disponibilità delle automazioni e
-          integrazioni PMS soggetta allo sviluppo e alla compatibilità dei sistemi.
-        </p>
-      </div>
-    </section>
-
-    <section id="come-funziona" class="section process-section">
-      <div class="container">
-        <div class="section-heading single">
-          <div><span class="section-label">COME FUNZIONA</span><h2>Da richiesta a completamento, senza perdere il filo.</h2></div>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card reveal"><span class="step-number">1</span><h3>Configura struttura e team</h3><p>Imposta reparti, ruoli e accessi in base a come lavora il tuo hotel.</p></article>
-          <div class="step-arrow"><svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
-          <article class="step-card reveal"><span class="step-number">2</span><h3>Ricevi richieste e prenotazioni</h3><p>Tutto entra in un unico flusso operativo, visibile alle persone giuste.</p></article>
-          <div class="step-arrow"><svg class="icon icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
-          <article class="step-card reveal"><span class="step-number">3</span><h3>Assegna e monitora</h3><p>Sai sempre cosa è aperto, in corso o completato e chi se ne sta occupando.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="perche" class="section benefits-section">
-      <div class="container benefits-grid">
-        <div>
-          <span class="section-label">PERCHÉ HOMISUITE</span>
-          <h2>Meno caos. Più controllo. Un team che lavora meglio.</h2>
-          <div class="benefit-list">
-            <div class="benefit-pill reveal"><span><svg class="icon icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg></span>Meno messaggi sparsi</div>
-            <div class="benefit-pill reveal"><span><svg class="icon icon-arrow-right-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></svg></span>Passaggi di consegne più chiari</div>
-            <div class="benefit-pill reveal"><span><svg class="icon icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg></span>Tempi di risposta più rapidi</div>
-            <div class="benefit-pill reveal"><span><svg class="icon icon-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span>Adatta a uno staff multilingue</div>
-          </div>
-        </div>
-        <aside class="team-card">
-          <div class="round-icon"><svg class="icon icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></div>
-          <h3>Pensata per la collaborazione quotidiana tra reparti diversi e staff multilingue.</h3>
-          <p>Interfacce essenziali, responsabilità chiare e meno dipendenza da chat, fogli e passaggi verbali.</p>
-        </aside>
       </div>
     </section>
 
