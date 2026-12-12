@@ -1008,7 +1008,6 @@ h3 {
   color: var(--purple-2);
 }
 .connection-intro p,
-.commentary p,
 .reply-example p:last-child {
   color: var(--muted);
   margin-top: 12px;
@@ -1143,68 +1142,26 @@ h3 {
 .sequence button[aria-pressed="true"] {
   color: var(--purple-2);
 }
-.commentary {
-  max-width: 760px;
-  margin: auto;
-  display: grid;
-  align-items: center;
-  gap: 16px;
-}
-.commentary strong {
-  font-weight: 600;
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
-  letter-spacing: -0.04em;
-}
-.commentary p {
-  margin-top: 5px;
-  font-size: 0.96rem;
-}
-.play-flow {
-  background: var(--navy);
-  color: white;
-  border: none;
-  cursor: pointer;
-  border-radius: 32px;
-  min-height: 48px;
-  min-width: 156px;
-  padding: 0 20px;
-  font: inherit;
-  font-size: 0.94rem;
-  font-weight: 600;
-}
-.play-flow::before {
-  content: "";
-  display: inline-block;
-  margin-right: 10px;
-  width: 10px;
-  height: 12px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-.play-flow[data-running]::before {
-  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+.booking-caption {
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 550;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  min-height: 2lh;
 }
 .booking small {
   display: block;
-  max-width: 760px;
-  margin: 12px auto 0;
+  text-align: center;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 0.8rem;
 }
-@media (min-width: 650px) {
-  .commentary {
-    grid-template-columns: 1fr auto;
-    min-height: 115px;
-    gap: 32px;
-  }
-}
+.sequence button:hover { color: var(--purple-2); }
 @media (max-width: 899px) {
   .screens {
     max-width: 410px;
     margin: auto;
-  }
-  .commentary > div {
-    min-height: 8rem;
   }
   .device {
     display: none;
@@ -1293,7 +1250,7 @@ h3 {
       box-shadow 0.65s ease;
   }
   .device.active .capture,
-  .commentary [id] {
+  .booking-caption [id] {
     animation: appear 0.38s ease-out;
   }
 }
@@ -1414,12 +1371,8 @@ h3 {
   gap: 6px;
   margin-top: 20px;
 }
-.staff-locale button,
-.play-flow {
+.staff-locale button {
   transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
-}
-.play-flow:hover {
-  background: var(--purple-2);
 }
 .staff-locale button {
   min-height: 44px;
@@ -1583,33 +1536,52 @@ summary:hover {
     column-gap: 7%;
   }
 }
-.route li {
+.route { margin-top: 24px; }
+.route details { padding: 12px 0; position: relative; }
+.route summary { font-size: 1rem; }
+.route small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.route details[open] small { color: var(--purple-2); }
+.route .handoff {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.route {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 0;
-}
-.route li {
-  border-top: 1px solid var(--border);
-  padding: 16px 0;
-  justify-content: space-between;
-  font-size: 0.95rem;
-}
-.route li:last-child {
-  padding-bottom: 0;
-}
-.route small {
-  padding: 5px 10px;
-  border-radius: 16px;
-  background: var(--lavender);
-  font-size: 0.76rem;
+  gap: 12px;
+  margin: 16px 0 10px;
+  font-size: .86rem;
   font-weight: 600;
-  color: var(--purple-2);
+}
+.handoff i {
+  position: relative;
+  flex: 1;
+  min-width: 32px;
+  height: 2px;
+  background: var(--brand-lilac);
+}
+.handoff i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-2);
+  box-shadow: 0 0 0 4px var(--purple-soft);
+}
+.route details:last-child i {
+  background: none;
+  border-top: 2px dashed var(--muted);
+}
+.route details:last-child i::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .route details[open] i::after { animation: handoff .85s var(--ease-out); }
+  @keyframes handoff { from { right: calc(100% - 8px); } }
 }
 .links {
   background: var(--lavender);
@@ -1627,36 +1599,6 @@ summary:hover {
   display: block;
   margin-top: 18px;
   line-height: 1.55;
-}
-.route li {
-  position: relative;
-  padding-left: 28px;
-  font-weight: 600;
-}
-.route small {
-  background: white;
-}
-.route li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  background: var(--purple);
-  border-radius: 50%;
-}
-.route li + li::before {
-  background: white;
-  border: 2px solid var(--brand-operational);
-}
-.route li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  width: 2px;
-  height: 100%;
-  top: 50%;
-  background: var(--brand-lilac);
 }
 #faq {
   padding-top: 0;
@@ -1734,20 +1676,6 @@ details[open] summary::after {
   .scene img[data-view],
   [data-picker] article {
     animation: appear 0.26s ease-out;
-  }
-  .route.in-view li::before {
-    animation: pulse 1.4s ease-out 1;
-  }
-  .route li:nth-child(2)::before {
-    animation-delay: 0.6s;
-  }
-  .route li:last-child::before {
-    animation-delay: 1.2s;
-  }
-  @keyframes pulse {
-    20% {
-      box-shadow: 0 0 0 8px var(--purple-soft);
-    }
   }
   @keyframes appear {
     from {
@@ -1854,3 +1782,37 @@ details[open] summary::after {
     gap: 32px;
   }
 }
+
+/* Founder letter */
+.letter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  font-weight: 600;
+}
+.letter-nav a, .footer-row a { padding-block: 12px; }
+.letter-nav a:hover, .footer-row a:hover { color: var(--purple-2); }
+.letter-opening {
+  padding-block: clamp(48px, 8vw, 120px);
+  background: linear-gradient(120deg, var(--lavender), var(--paper));
+}
+.letter-opening h1 {
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  letter-spacing: -.06em;
+  max-width: 20ch;
+}
+.letter-opening p, .letter-body p {
+  margin-top: 1.2em;
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  line-height: 1.65;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.letter-body {
+  max-width: 720px;
+  padding-block: clamp(40px, 6vw, 90px);
+}
+.letter-body h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.letter-body h2:not(:first-child) { margin-top: 1.5em; }
+.letter-body .button { margin-top: 32px; }

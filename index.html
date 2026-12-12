@@ -217,39 +217,11 @@
             <button type="button" aria-controls="moment-2">Partner</button>
             <button type="button" aria-controls="moment-3">Conferma</button>
           </div>
-          <div class="commentary">
-            <div aria-live="polite" aria-atomic="true">
-              <div id="moment-0">
-                <strong>Anna sceglie la Trattoria Oliva.</strong>
-                <p>Dalla camera 204 chiede un tavolo per due alle 20. La richiesta appare come «In attesa».</p>
-              </div>
-              <div id="moment-1">
-                <strong>La reception vede la richiesta.</strong>
-                <p>
-                  Orario, nome e numero di camera sono già nella lista delle prenotazioni. Il team può prenderla
-                  in carico.
-                </p>
-              </div>
-              <div id="moment-2">
-                <strong>La trattoria risponde.</strong>
-                <p>
-                  Il ristoratore abilitato può confermare o rifiutare dalla sua app. Per Anna c’è posto, così
-                  conferma.
-                </p>
-              </div>
-              <div id="moment-3">
-                <strong>Il tavolo è confermato.</strong>
-                <p>Anna ritrova la conferma nella Guest App. Può uscire a cena senza passare dalla reception.</p>
-              </div>
-            </div>
-            <button
-              hidden
-              class="play-flow"
-              type="button"
-              data-play="Avvia demo"
-              data-stop="Pausa"
-              data-again="Rivedi demo"
-            ></button>
+          <div class="booking-caption" aria-live="polite" aria-atomic="true">
+            <p id="moment-0">Anna chiede un tavolo per due alle 20 alla Trattoria Oliva.</p>
+            <p id="moment-1" hidden>La reception vede la richiesta della camera 204.</p>
+            <p id="moment-2" hidden>Il ristoratore conferma il tavolo da Homisuite Partner.</p>
+            <p id="moment-3" hidden>Anna riceve la conferma nella Guest App.</p>
           </div>
           <small>Schermate delle app con dati di esempio.</small>
         </div>
@@ -531,32 +503,34 @@
         <div>
           <span class="section-label">Integrazioni</span>
           <h2>Su misura per il tuo hotel.</h2>
-          <p>
-            Scegli i moduli e i permessi per ogni ruolo. Puoi gestire camere e soggiorni a mano o sincronizzarli
-            con Opera Cloud. Collega Outlook per preparare le risposte alle email in Smart Inbox.
-          </p>
-          <ol class="route">
-            <li>
-              Richieste Housekeeping
-              <small>Disponibili</small>
-            </li>
-            <li>
-              Camere e soggiorni
-              <small>Manuale o Opera Cloud (OHIP)</small>
-            </li>
-            <li>
-              Homisuite Partner
-              <small>Su configurazione</small>
-            </li>
-            <li>
-              Smart Inbox
-              <small>Su attivazione</small>
-            </li>
-            <li>
-              Conferme automatiche ai partner
-              <small>In sviluppo</small>
-            </li>
-          </ol>
+          <p>Scegli moduli e permessi per ogni ruolo. Apri una voce per vedere come dialogano le app.</p>
+          <div class="route">
+            <details name="connections">
+              <summary><span>Richieste Housekeeping<small>Disponibili</small></span></summary>
+              <div class="handoff">Guest App<i aria-hidden="true"></i>Housekeeping</div>
+              <p>Il team vede insieme il numero di asciugamani e la nota lasciata dall’ospite.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Camere e soggiorni<small>Manuale o Opera Cloud (OHIP)</small></span></summary>
+              <div class="handoff">Opera Cloud<i aria-hidden="true"></i>Homisuite</div>
+              <p>Sincronizza camere e soggiorni via OHIP. Senza PMS puoi inserirli a mano.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Homisuite Partner<small>Su configurazione</small></span></summary>
+              <div class="handoff">Homisuite<i aria-hidden="true"></i>App Partner</div>
+              <p>Una volta abilitato, il ristorante esterno può accettare o rifiutare la prenotazione dalla sua app.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Smart Inbox<small>Su attivazione</small></span></summary>
+              <div class="handoff">Outlook<i aria-hidden="true"></i>Smart Inbox</div>
+              <p>Collega Outlook per preparare una bozza. La reception la rilegge prima di inviarla.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Conferme automatiche ai partner<small>In sviluppo</small></span></summary>
+              <div class="handoff">Homisuite<i aria-hidden="true"></i>App Partner</div>
+              <p>Le conferme automatiche sono in sviluppo. Oggi è il ristoratore a rispondere dall’app.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -857,6 +831,7 @@
     <div class="container footer-row">
       <a class="brand footer-brand" href="#top"><img src="/assets/brand/mark.svg" alt=""><span>homisuite</span></a>
       <p>Creata da chi lavora in hotel, per chi lavora in hotel.</p>
+      <a href="/chi-siamo/">Chi siamo</a>
       <span>© 2026 homisuite</span>
     </div>
   </footer>

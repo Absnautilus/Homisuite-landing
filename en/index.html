@@ -218,41 +218,11 @@
             <button type="button" aria-controls="moment-2">Partner</button>
             <button type="button" aria-controls="moment-3">Confirmed</button>
           </div>
-          <div class="commentary">
-            <div aria-live="polite" aria-atomic="true">
-              <div id="moment-0">
-                <strong>Anna picks Trattoria Oliva.</strong>
-                <p>From room 204 she requests a table for two at 8 pm. Her booking appears as pending.</p>
-              </div>
-              <div id="moment-1">
-                <strong>The front desk sees the request.</strong>
-                <p>
-                  The time, name and room number are already in the booking queue, ready for the team to pick up.
-                </p>
-              </div>
-              <div id="moment-2">
-                <strong>The restaurant replies.</strong>
-                <p>
-                  The connected restaurant can accept or decline in the partner app. A table is available, so they
-                  confirm.
-                </p>
-              </div>
-              <div id="moment-3">
-                <strong>Dinner is confirmed.</strong>
-                <p>
-                  Anna sees the confirmation in her Guest App. She can head straight to dinner without stopping at
-                  reception.
-                </p>
-              </div>
-            </div>
-            <button
-              hidden
-              class="play-flow"
-              type="button"
-              data-play="Play demo"
-              data-stop="Pause"
-              data-again="Replay demo"
-            ></button>
+          <div class="booking-caption" aria-live="polite" aria-atomic="true">
+            <p id="moment-0">Anna requests a table for two at Trattoria Oliva at 8 pm.</p>
+            <p id="moment-1" hidden>The front desk sees the booking request from room 204.</p>
+            <p id="moment-2" hidden>The restaurant confirms Anna’s table in Homisuite Partner.</p>
+            <p id="moment-3" hidden>Anna sees her confirmation in the Guest App.</p>
           </div>
           <small>Sample data. Staff and partner screens shown in Italian.</small>
         </div>
@@ -527,32 +497,34 @@
         <div>
           <span class="section-label">Integrations</span>
           <h2>Built around your hotel.</h2>
-          <p>
-            Choose modules and permissions for each role. Manage rooms and stays manually or sync them with Opera
-            Cloud. Connect Outlook to draft email replies in Smart Inbox.
-          </p>
-          <ol class="route">
-            <li>
-              Housekeeping requests
-              <small>Available</small>
-            </li>
-            <li>
-              Rooms and stays
-              <small>Manual or Opera Cloud (OHIP)</small>
-            </li>
-            <li>
-              Homisuite Partner
-              <small>By configuration</small>
-            </li>
-            <li>
-              Smart Inbox
-              <small>By activation</small>
-            </li>
-            <li>
-              Automatic partner confirmations
-              <small>In development</small>
-            </li>
-          </ol>
+          <p>Choose modules and permissions for each role. Explore how the apps work together.</p>
+          <div class="route">
+            <details name="connections">
+              <summary><span>Housekeeping requests<small>Available</small></span></summary>
+              <div class="handoff">Guest App<i aria-hidden="true"></i>Housekeeping</div>
+              <p>The team sees the number of towels and the guest’s note together.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Rooms and stays<small>Manual or Opera Cloud (OHIP)</small></span></summary>
+              <div class="handoff">Opera Cloud<i aria-hidden="true"></i>Homisuite</div>
+              <p>Sync rooms and stays via OHIP or enter them manually without a PMS.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Homisuite Partner<small>By configuration</small></span></summary>
+              <div class="handoff">Homisuite<i aria-hidden="true"></i>Partner App</div>
+              <p>Once connected, an external restaurant can accept or decline a booking in its app.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Smart Inbox<small>By activation</small></span></summary>
+              <div class="handoff">Outlook<i aria-hidden="true"></i>Smart Inbox</div>
+              <p>Connect Outlook to prepare a draft. The front desk reviews it before sending.</p>
+            </details>
+            <details name="connections">
+              <summary><span>Automatic partner confirmations<small>In development</small></span></summary>
+              <div class="handoff">Homisuite<i aria-hidden="true"></i>Partner App</div>
+              <p>Automatic confirmations are in development. Today the restaurant responds in person through the app.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -835,6 +807,7 @@
     <div class="container footer-row">
       <a class="brand footer-brand" href="#top"><img src="/assets/brand/mark.svg" alt=""><span>homisuite</span></a>
       <p>Built by hotel people, for hotel people.</p>
+      <a href="/en/about/">About us</a>
       <span>© 2026 homisuite</span>
     </div>
   </footer>

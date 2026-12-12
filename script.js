@@ -49,26 +49,11 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Animate the handoff once, when it enters the viewport.
-const route = document.querySelector('.route');
-if (route && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    route.classList.add('in-view');
-    observer.disconnect();
-  }, { threshold: 0.4 });
-  observer.observe(route);
-}
-
 const ecosystem = document.querySelector('.ecosystem');
 const sequence = ecosystem.querySelector('.sequence');
 const steps = [...sequence.querySelectorAll('button')];
 const screens = ecosystem.querySelectorAll('.device');
-const play = ecosystem.querySelector('.play-flow');
-let currentStep = 0;
-let playback;
 function displayMoment(index) {
-  currentStep = index;
   ecosystem.dataset.step = index;
   sequence.style.setProperty('--position', (12.5 + index * 25) + '%');
   steps.forEach((button, i) => {
@@ -79,35 +64,21 @@ function displayMoment(index) {
     screen.classList.toggle('active', i === index % screens.length);
     screen.setAttribute('aria-hidden', String(index === steps.length - 1 && i !== 0));
   });
-  play.textContent = playback ? play.dataset.stop : index === steps.length - 1 ? play.dataset.again : play.dataset.play;
 }
-function stopFlow() {
-  clearInterval(playback);
-  playback = null;
-  play.removeAttribute('data-running');
-}
-steps.forEach((button, i) => button.addEventListener('click', () => {
-  stopFlow();
-  displayMoment(i);
-}));
-play.addEventListener('click', () => {
-  if (playback) {
-    stopFlow();
-    displayMoment(currentStep);
-    return;
-  }
-  const booking = ecosystem.querySelector('.booking');
-  booking.scrollIntoView({ block: 'start' });
-  play.setAttribute('data-running', '');
-  playback = setInterval(() => {
-    if (currentStep === steps.length - 2) stopFlow();
-    displayMoment(currentStep + 1);
-  }, 4200);
-  displayMoment(currentStep === steps.length - 1 ? 0 : currentStep);
+steps.forEach((button, i) => {
+  button.addEventListener('click', () => displayMoment(i));
+  button.addEventListener('keydown', event => {
+    const next = { ArrowRight: (i + 1) % steps.length, ArrowLeft: (i + steps.length - 1) % steps.length,
+      Home: 0, End: steps.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    steps[next].focus();
+    displayMoment(next);
+  });
 });
 ecosystem.classList.add('enhanced');
 displayMoment(0);
-sequence.hidden = play.hidden = false;
+sequence.hidden = false;
 
 // The request stages remain readable when scripting is unavailable.
 document.querySelectorAll('[data-picker]').forEach((group) => {
