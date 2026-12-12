@@ -60,6 +60,18 @@ if (route && 'IntersectionObserver' in window) {
   observer.observe(route);
 }
 
+const orbit = document.querySelector('.orbit');
+const roles = orbit.querySelectorAll('button');
+function showPerspective(active) {
+  roles.forEach(button => {
+    button.setAttribute('aria-pressed', String(button === active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+  });
+}
+roles.forEach(button => button.addEventListener('click', () => showPerspective(button)));
+showPerspective(roles[0]);
+orbit.hidden = false;
+
 // The request stages remain readable when scripting is unavailable.
 document.querySelectorAll('[data-picker]').forEach((group) => {
   const picker = group.querySelector('.picker');
@@ -72,7 +84,17 @@ document.querySelectorAll('[data-picker]').forEach((group) => {
     }
   }
   buttons.forEach(button => button.addEventListener('click', () => selectExample(button)));
-  selectExample(buttons[0]);
+  // Open on the staff side of the story and keep the preview language
+  // consistent across the two housekeeping stages.
+  const languages = group.querySelectorAll('[data-locale]');
+  const views = group.querySelectorAll('[data-view]');
+  languages.forEach(button => button.addEventListener('click', () => {
+    const locale = button.dataset.locale;
+    languages.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.locale === locale)));
+    views.forEach(view => { view.hidden = view.dataset.view !== locale; });
+  }));
+  group.querySelectorAll('.staff-locale').forEach(control => { control.hidden = false; });
+  selectExample(buttons[1]);
   picker.hidden = false;
 });
 

@@ -66,10 +66,11 @@
       </a>
 
       <nav id="navigation" class="nav-links" aria-label="Main navigation">
+        <a href="#ecosystem">Ecosystem</a>
         <a href="#benefits">The three apps</a>
         <a href="#modules">Modules</a>
         <a href="#how-it-works">Integrations</a>
-        <a href="#faq">FAQ</a>
+        <a href="#product">Languages</a>
       </nav>
 
       <a class="lang-switch" href="/" hreflang="it" lang="it" aria-label="IT – Italiano">IT</a>
@@ -92,10 +93,10 @@
             for
             <span>hospitality.</span>
           </h1>
-          <p class="lead">Three apps. One seamless stay.</p>
+          <p class="lead">One ecosystem, inside and beyond your hotel.</p>
           <p>
-            Homisuite connects your hotel team, guests and local partners. From fresh towels to a table at a
-            nearby trattoria, everyone can follow their part without chasing messages.
+            Plan shifts, reply to guests and coordinate local services. Homisuite connects three dedicated apps
+            for staff, guests and partners, leaving more time for hospitality.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#early-access">
@@ -114,7 +115,7 @@
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a href="#benefits">Explore the three apps ↓</a>
+            <a href="#ecosystem">Explore the ecosystem ↓</a>
           </div>
         </div>
         <div class="welcome">
@@ -133,6 +134,54 @@
               Welcome back, Anna!
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+    <section class="section ecosystem" id="ecosystem">
+      <div class="container ecosystem-grid">
+        <div>
+          <span class="section-label">The Homisuite ecosystem</span>
+          <h2 lang="en">
+            Everything is
+            <span>connected.</span>
+          </h2>
+          <p>Choose a perspective on a day at the hotel.</p>
+        </div>
+        <div class="orbit" hidden>
+          <svg viewBox="0 0 400 260" aria-hidden="true" fill="none">
+            <ellipse cx="200" cy="130" rx="184" ry="115" stroke-dasharray="3 6" />
+            <path d="M200 25V130L55 206M200 130L345 206" />
+          </svg>
+          <img src="/assets/brand/mark.svg" alt="homisuite" />
+          <button type="button" aria-controls="role-0">Hotel</button>
+          <button type="button" aria-controls="role-1">Guests</button>
+          <button type="button" aria-controls="role-2">Partners</button>
+        </div>
+        <div class="perspectives" aria-live="polite">
+          <article id="role-0">
+            <h3>A new shift picks up where the last left off.</h3>
+            <p>
+              Reception sees bookings awaiting confirmation. Housekeeping sees open requests. Shift planners can
+              check coverage.
+            </p>
+            <a href="#modules">Explore all seven modules ↓</a>
+          </article>
+          <article id="role-1">
+            <h3>It starts with a tap.</h3>
+            <p>
+              Guests can request a service, book an experience or track a transfer from their phone. They see the
+              services your hotel enables.
+            </p>
+            <a href="#benefits">Follow a booking ↓</a>
+          </article>
+          <article id="role-2">
+            <h3>The people providing the service can reply.</h3>
+            <p>
+              A local restaurant or guide can access and respond to their own bookings. Hotel staff can follow the
+              status.
+            </p>
+            <a href="#benefits">See the three apps ↓</a>
+          </article>
         </div>
       </div>
     </section>
@@ -209,91 +258,6 @@
           App views with sample data. Staff and partner screens shown in Italian. The hotel sets up partner
           access.
         </p>
-      </div>
-    </section>
-    <section class="section night" id="product">
-      <div class="container" data-picker>
-        <span class="section-label light">Guest and staff apps · Room 204 · 18:12</span>
-        <h2>“The baby is asleep. Please don’t knock.”</h2>
-        <div class="picker" hidden>
-          <button type="button" aria-controls="scene-0">
-            <span>01</span>
-            Send
-          </button>
-          <button type="button" aria-controls="scene-1">
-            <span>02</span>
-            Requested
-          </button>
-          <button type="button" aria-controls="scene-2">
-            <span>03</span>
-            In progress
-          </button>
-          <button type="button" aria-controls="scene-3">
-            <span>04</span>
-            Completed
-          </button>
-        </div>
-        <div aria-live="polite">
-          <article class="scene" id="scene-0">
-            <div>
-              <span class="section-label light">Guest</span>
-              <h3>Two towels and a little care.</h3>
-              <p>Anna selects towels, sets the quantity and adds a note before sending her request.</p>
-            </div>
-            <figure>
-              <img width="740" height="682" src="/assets/request-en0.webp" alt="Guest · Send · 2 × Towels" />
-              <figcaption>App view · Sample data</figcaption>
-            </figure>
-          </article>
-          <article class="scene" id="scene-1">
-            <div>
-              <span class="section-label light">Housekeeping</span>
-              <h3>The note travels with the request.</h3>
-              <p>The team sees room 204, two towels and Anna’s note. A team member claims the request.</p>
-            </div>
-            <figure>
-              <img
-                width="708"
-                height="496"
-                src="/assets/request-en1.webp"
-                alt="Housekeeping · Requested · 2 × Towels"
-              />
-              <figcaption>App view · Sample data</figcaption>
-            </figure>
-          </article>
-          <article class="scene" id="scene-2">
-            <div>
-              <span class="section-label light">Housekeeping</span>
-              <h3>A delivery on tiptoe.</h3>
-              <p>
-                A team member reads the note, leaves the towels at the door without knocking and taps the check
-                mark to complete the request.
-              </p>
-            </div>
-            <figure>
-              <img
-                width="708"
-                height="496"
-                src="/assets/request-en2.webp"
-                alt="Housekeeping · In progress · 2 × Towels"
-              />
-              <figcaption>App view · Sample data</figcaption>
-            </figure>
-          </article>
-          <article class="scene" id="scene-3">
-            <div>
-              <span class="section-label light">Guest</span>
-              <h3>Anna sees it’s done.</h3>
-              <p>
-                Anna checks the status on her phone. The towels are at the door and her daughter is still asleep.
-              </p>
-            </div>
-            <figure>
-              <img width="740" height="236" src="/assets/request-en3.webp" alt="Guest · Completed · 2 × Towels" />
-              <figcaption>App view · Sample data</figcaption>
-            </figure>
-          </article>
-        </div>
       </div>
     </section>
     <section class="section catalog" id="modules">
@@ -507,15 +471,37 @@
         </div>
       </div>
     </section>
+    <section class="section intelligence" id="smart-inbox">
+      <div class="container pair">
+        <div>
+          <span class="section-label">Smart Inbox · On request</span>
+          <h2 lang="en">
+            Intelligence with a
+            <span>human touch.</span>
+          </h2>
+          <p>
+            AI drafts a reply in the guest’s language using your hotel’s information. You check the details, add a
+            personal tip and decide when to send it.
+          </p>
+        </div>
+        <div class="reply-example">
+          <span class="section-label">Guest message · Example</span>
+          <p lang="fr">« Peut-on laisser nos bagages avant le check-in ? »</p>
+          <span class="section-label">Draft in French</span>
+          <p lang="fr">« Bien sûr, Anna. Vous pouvez déposer vos bagages à la réception dès votre arrivée. »</p>
+          <p>“Of course, Anna. You can leave your bags at reception as soon as you arrive.”</p>
+        </div>
+      </div>
+    </section>
     <section class="section links" id="how-it-works">
       <div class="container pair">
         <img src="/assets/objects.webp" loading="lazy" alt="" />
         <div>
           <span class="section-label">Integrations</span>
-          <h2>Start with the tools you already use.</h2>
+          <h2>Built around your hotel.</h2>
           <p>
-            You can get started without a PMS. If you use Opera Cloud, you can sync rooms and stays. Connect
-            Outlook and Smart Inbox drafts replies using guest emails and your hotel’s information.
+            Choose modules and permissions for each role. Manage rooms and stays manually or sync them with Opera
+            Cloud. Connect Outlook to draft email replies in Smart Inbox.
           </p>
           <ol class="route">
             <li>
@@ -539,6 +525,126 @@
               <small>In development</small>
             </li>
           </ol>
+        </div>
+      </div>
+    </section>
+    <section class="section night" id="product">
+      <div class="container" data-picker>
+        <span class="section-label light">Multilingual staff · Room 204 · 18:12</span>
+        <h2>“The baby is asleep. Please don’t knock.”</h2>
+        <div class="picker" hidden>
+          <button type="button" aria-controls="scene-0">
+            <span>01</span>
+            Guest
+          </button>
+          <button type="button" aria-controls="scene-1">
+            <span>02</span>
+            Staff
+          </button>
+          <button type="button" aria-controls="scene-2">
+            <span>03</span>
+            In progress
+          </button>
+          <button type="button" aria-controls="scene-3">
+            <span>04</span>
+            Completed
+          </button>
+        </div>
+        <div aria-live="polite">
+          <article class="scene" id="scene-0">
+            <div>
+              <span class="section-label light">Guest</span>
+              <h3>Two towels and a little care.</h3>
+              <p>Anna selects towels, sets the quantity and adds a note before sending her request.</p>
+            </div>
+            <figure>
+              <img width="740" height="682" src="/assets/request-en0.webp" alt="Guest · Send · 2 × Towels" />
+              <figcaption>App view · Sample data</figcaption>
+            </figure>
+          </article>
+          <article class="scene" id="scene-1">
+            <div>
+              <span class="section-label light">Housekeeping</span>
+              <h3>Different languages, the same care.</h3>
+              <p>
+                Anna writes in English. A team member can work in Bengali. The status and the hotel’s translation
+                of the service name appear in Bengali, while Anna’s note stays in English.
+              </p>
+              <div class="staff-locale" role="group" aria-label="Staff preview language" hidden>
+                <button type="button" data-locale="en" aria-pressed="false">English</button>
+                <button type="button" data-locale="bn" aria-pressed="true">
+                  Bengali ·
+                  <span lang="bn">বাংলা</span>
+                </button>
+              </div>
+            </div>
+            <figure>
+              <img
+                data-view="bn"
+                src="/assets/bn-en1.webp"
+                width="708"
+                height="500"
+                alt="Staff app in Bengali. Room 204, two towels. Status: Requested. Original note in English."
+              />
+              <img
+                data-view="en"
+                hidden
+                width="708"
+                height="496"
+                src="/assets/request-en1.webp"
+                alt="Housekeeping · Requested · 2 × Towels"
+              />
+              <figcaption>App view · Sample data</figcaption>
+            </figure>
+          </article>
+          <article class="scene" id="scene-2">
+            <div>
+              <span class="section-label light">Housekeeping</span>
+              <h3>A delivery on tiptoe.</h3>
+              <p>
+                A team member reads the note, leaves the towels at the door without knocking and taps the check
+                mark to complete the request.
+              </p>
+              <div class="staff-locale" role="group" aria-label="Staff preview language" hidden>
+                <button type="button" data-locale="en" aria-pressed="false">English</button>
+                <button type="button" data-locale="bn" aria-pressed="true">
+                  Bengali ·
+                  <span lang="bn">বাংলা</span>
+                </button>
+              </div>
+            </div>
+            <figure>
+              <img
+                data-view="bn"
+                src="/assets/bn-en2.webp"
+                width="708"
+                height="500"
+                alt="Staff app in Bengali. Room 204, two towels. Status: In progress. Original note in English."
+              />
+              <img
+                data-view="en"
+                hidden
+                width="708"
+                height="496"
+                src="/assets/request-en2.webp"
+                alt="Housekeeping · In progress · 2 × Towels"
+              />
+              <figcaption>App view · Sample data</figcaption>
+            </figure>
+          </article>
+          <article class="scene" id="scene-3">
+            <div>
+              <span class="section-label light">Guest</span>
+              <h3>Anna sees it’s done.</h3>
+              <p>
+                Anna checks the status on her phone. The towels are at the door and her daughter is still asleep.
+              </p>
+            </div>
+            <figure>
+              <img width="740" height="236" src="/assets/request-en3.webp" alt="Guest · Completed · 2 × Towels" />
+              <figcaption>App view · Sample data</figcaption>
+            </figure>
+          </article>
         </div>
       </div>
     </section>

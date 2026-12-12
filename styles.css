@@ -955,6 +955,129 @@ h3 {
 .message img {
   width: 2.6em;
 }
+.ecosystem {
+  background: radial-gradient(
+    ellipse at 75% 50%,
+    var(--purple-soft),
+    var(--lavender) 65%
+  );
+}
+.ecosystem-grid {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.ecosystem h2 span,
+.intelligence h2 span {
+  color: var(--purple-2);
+}
+.ecosystem p,
+.reply-example p:last-child {
+  color: var(--muted);
+  margin-top: 12px;
+}
+.orbit {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 400/260;
+  justify-self: center;
+}
+.orbit svg {
+  width: 100%;
+  stroke: var(--brand-operational);
+  stroke-width: 1.4;
+}
+.orbit img,
+.orbit button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+.orbit img {
+  top: 50%;
+  width: 23%;
+  border-radius: 50%;
+  padding: 5.5%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.orbit button {
+  top: 10%;
+  min-height: 44px;
+  padding: 0 clamp(14px, 2vw, 28px);
+  border: 0;
+  border-radius: 32px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--navy);
+}
+.orbit button:nth-of-type(2) {
+  left: 17%;
+  top: 78%;
+}
+.orbit button:nth-of-type(3) {
+  left: 83%;
+  top: 78%;
+}
+.orbit button[aria-pressed="true"] {
+  background: var(--purple-2);
+  color: white;
+}
+.orbit button:hover {
+  box-shadow: 0 0 0 3px var(--brand-lilac);
+}
+.perspectives h3 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+.perspectives a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--purple-2);
+  font-weight: 600;
+}
+.perspectives a:hover {
+  text-decoration: underline;
+}
+.intelligence {
+  background: linear-gradient(180deg, var(--paper), var(--lavender));
+}
+.reply-example {
+  padding: clamp(20px, 3vw, 38px);
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 26px;
+}
+.reply-example .section-label {
+  margin-bottom: 6px;
+}
+.reply-example .section-label:not(:first-child) {
+  margin-top: 22px;
+}
+.reply-example p[lang] {
+  color: var(--navy);
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+@media (min-width: 850px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+  }
+  .orbit {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .perspectives {
+    min-height: 205px;
+    align-self: start;
+  }
+}
 .benefits {
   scroll-margin-top: 72px;
   padding-block: clamp(38px, 5vw, 76px);
@@ -1093,6 +1216,32 @@ h3 {
   max-width: 43ch;
   color: var(--lavender);
   margin-top: 16px;
+}
+.staff-locale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+.staff-locale button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 24px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--paper);
+  background: #ffffff12;
+  cursor: pointer;
+}
+.staff-locale button[aria-pressed="true"] {
+  background: var(--brand-lilac);
+  color: var(--navy);
+}
+.staff-locale button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
 }
 .scene figure {
   margin: 0;
@@ -1441,13 +1590,13 @@ details[open] summary::after {
     gap: 24px;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr auto 1fr auto;
+    grid-template-columns: minmax(max-content, 1fr) auto 1fr auto;
   }
   .nav-links {
     position: static;
     display: flex;
     flex-direction: row;
-    gap: 26px;
+    gap: clamp(14px, 1.8vw, 26px);
     padding: 0;
     box-shadow: none;
   }
