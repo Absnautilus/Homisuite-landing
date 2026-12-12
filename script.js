@@ -49,6 +49,15 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Open the ride example on a direct link as well as a repeat visit to the same hash.
+const transfer = document.getElementById('transfer');
+function showTransfer() {
+  if (location.hash === '#transfer') transfer.open = true;
+}
+showTransfer();
+window.addEventListener('hashchange', showTransfer);
+document.querySelector('a[href="#transfer"]')?.addEventListener('click', () => { transfer.open = true; });
+
 const ecosystem = document.querySelector('.ecosystem');
 const sequence = ecosystem.querySelector('.sequence');
 const steps = [...sequence.querySelectorAll('button')];

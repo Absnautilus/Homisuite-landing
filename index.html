@@ -94,7 +94,7 @@
             <span>hospitality.</span>
           </h1>
           <p class="lead">Un unico ecosistema, dentro e fuori l’hotel.</p>
-          <p>Tre app collegano staff, ospiti e partner esterni. Dalla pianificazione dei turni alla conferma di un transfer, ogni reparto sa cosa fare e con chi coordinarsi.</p>
+          <p>Tre app collegano ospiti, staff e partner. Dalla gestione dei turni alla conferma di un transfer, staff e partner vedono in tempo reale gli aggiornamenti che li riguardano.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#early-access">
               Richiedi l’accesso
@@ -127,7 +127,7 @@
           <div class="message">
             <img src="/assets/bell.webp" width="600" height="548" alt="" />
             <div>
-              <small>Camera 204 · Reception</small>
+              <small>Ospite · Camera 204</small>
               Bentornata, Anna!
             </div>
           </div>
@@ -142,7 +142,7 @@
             Everything is
             <span>connected.</span>
           </h2>
-          <p>Un tavolo per due, tre app collegate. Segui la prenotazione di Anna.</p>
+          <p>Anna, ospite della camera 204, vorrebbe cenare in una trattoria del quartiere. Segui la prenotazione dal suo telefono fino al ristorante.</p>
         </div>
         <div class="booking" id="vantaggi">
           <div class="screens">
@@ -233,15 +233,12 @@
             Il soggiorno,
             <span>a portata di mano.</span>
           </h2>
-          <p>
-            Appena arrivata nella 204, Anna trova sul telefono il nome della rete Wi-Fi, l’orario della colazione
-            e quello del check-out.
-          </p>
-          <p>
-            Se le serve qualcosa, può contattare la reception o scegliere tra i servizi che l’hotel ha attivato.
-            Per stasera ha in mente una cena per due.
-          </p>
-          <a href="#vantaggi">Rivedi la prenotazione ↑</a>
+          <p>Nella Guest App Anna ritrova la conferma della cena, gli orari della colazione e del check-out e i dati per collegarsi al Wi-Fi.</p>
+          <p>Può chiedere un servizio in camera, prenotare un’esperienza o contattare la reception per organizzare il viaggio di ritorno.</p>
+          <div class="guest-links">
+            <a href="#vantaggi">Rivedi la prenotazione del tavolo ↑</a>
+            <a href="#transfer">Segui un transfer ↓</a>
+          </div>
         </div>
         <figure>
           <img
@@ -265,7 +262,7 @@
               <span>ogni soggiorno.</span>
             </h2>
           </div>
-          <p>Sette moduli per organizzare il lavoro di ogni giorno. Ogni hotel sceglie quelli più adatti ai propri reparti.</p>
+          <p>Ogni reparto lavora in autonomia. Quando una richiesta passa da una persona all’altra, i dettagli la seguono.</p>
         </div>
         <div class="module-grid">
           <details>
@@ -288,13 +285,10 @@
               </span>
               <span>
                 Housekeeping
-                <span class="module-copy">Le richieste degli ospiti, dalla camera alla consegna.</span>
+                <span class="module-copy">Il personale di piano vede subito cosa serve in camera e chi se ne occupa.</span>
               </span>
             </summary>
-            <p>
-              Per la camera 204, chi prende in carico gli asciugamani vede anche la nota di Anna e sa di non dover
-              bussare.
-            </p>
+            <p>Anna chiede due asciugamani. Chi li porta in camera legge la nota «Non bussate», prende in carico la richiesta e la segna come completata. Anna vede l’esito sul telefono.</p>
           </details>
           <details>
             <summary>
@@ -323,12 +317,12 @@
               </span>
               <span>
                 Turni
-                <span class="module-copy">Pianifica i turni e verifica le coperture.</span>
+                <span class="module-copy">Pianifica le presenze e gestisci ferie, permessi e cambi turno.</span>
               </span>
             </summary>
-            <p>Prima di un fine settimana di arrivi, controlli chi sarà alla reception sabato sera.</p>
+            <p>Un collega propone uno scambio per sabato sera. Chi organizza i turni vede la proposta e può verificare la copertura del reparto.</p>
           </details>
-          <details>
+          <details id="transfer">
             <summary>
               <span class="module-icon">
                 <svg
@@ -351,13 +345,14 @@
               </span>
               <span>
                 Transfer
-                <span class="module-copy">Organizza le corse e segui gli spostamenti degli ospiti.</span>
+                <span class="module-copy">Accetta le richieste e segui le corse in tempo reale insieme al partner che le effettua.</span>
               </span>
             </summary>
-            <p>
-              Per la partenza di domani alle sei, la reception ritrova orario e punto di incontro nella
-              prenotazione.
-            </p>
+            <ol class="ride-flow">
+              <li><b>Ospite</b> Anna chiede alla reception un’auto per l’aeroporto alle 6 del mattino.</li>
+              <li><b>Reception</b> La reception registra la richiesta. Con un tocco su «Accetta» la condivide con la compagnia di taxi già collegata, senza ricopiare i dati.</li>
+              <li><b>Partner</b> La compagnia conferma e assegna l’autista. La reception segue la corsa in tempo reale. Dal link della corsa, Anna può consultare lo stato del servizio e i dati dell’autista.</li>
+            </ol>
           </details>
           <details>
             <summary>
@@ -379,13 +374,10 @@
               </span>
               <span>
                 Ristoranti
-                <span class="module-copy">Prenota per gli ospiti nei ristoranti esterni all’hotel.</span>
+                <span class="module-copy">La reception e i ristoranti esterni seguono la stessa prenotazione.</span>
               </span>
             </summary>
-            <p>
-              Una famiglia cerca un tavolo per quattro a pochi passi dall’hotel. Contatti la trattoria di
-              quartiere, registri la prenotazione e comunichi agli ospiti l’orario confermato.
-            </p>
+            <p>Il ristoratore abilitato riceve la richiesta nella sua app. Può aggiungere una nota, confermare il tavolo o rifiutare. La reception vede la risposta senza dover richiamare.</p>
           </details>
           <details>
             <summary>
@@ -406,12 +398,10 @@
               </span>
               <span>
                 Esperienze
-                <span class="module-copy">Organizza attività, orari e posti disponibili.</span>
+                <span class="module-copy">Gestisci orari, posti e prenotazioni insieme a chi organizza le attività.</span>
               </span>
             </summary>
-            <p>
-              Per la visita in cantina delle 16, anche l’operatore esterno abilitato può seguire le prenotazioni.
-            </p>
+            <p>Per una visita in cantina, l’hotel indica le fasce orarie e i posti disponibili. L’operatore abilitato vede le richieste per le proprie attività e risponde dall’app.</p>
           </details>
           <details>
             <summary>
@@ -432,13 +422,10 @@
               </span>
               <span>
                 Specials
-                <span class="module-copy">Segui gli ordini di prodotti e servizi in camera.</span>
+                <span class="module-copy">Gli ordini dal catalogo della Guest App arrivano al personale che cura la consegna.</span>
               </span>
             </summary>
-            <p>
-              Un ospite ordina un mazzo di fiori dal catalogo dell’hotel. Il team prende in carico l’ordine e lo
-              chiude dopo la consegna.
-            </p>
+            <p>L’ospite ordina dei fiori dalla Guest App. Il personale vede il nuovo ordine, lo prende in carico e lo chiude alla consegna. I colleghi vedono subito lo stato aggiornato.</p>
           </details>
           <details>
             <summary>
@@ -460,15 +447,10 @@
               <span>
                 Smart Inbox
                 <small>Su attivazione</small>
-                <span class="module-copy">
-                  Prepara risposte nella lingua dell’ospite. Decidi tu cosa inviare.
-                </span>
+                <span class="module-copy">Prepara risposte nella lingua dell’ospite a partire dalle informazioni dell’hotel.</span>
               </span>
             </summary>
-            <p>
-              Un ospite chiede via Outlook come raggiungere l’hotel. Rivedi le indicazioni proposte, aggiungi un
-              consiglio e invii la risposta.
-            </p>
+            <p>Per un’email ricevuta su Outlook, Smart Inbox propone una bozza. Per WhatsApp, la reception incolla il messaggio. In entrambi i casi decide cosa inviare.</p>
           </details>
         </div>
         <aside class="access-note" id="access">
@@ -500,8 +482,8 @@
           <span class="section-label">Messaggio dell’ospite · Esempio</span>
           <p lang="fr">« Peut-on laisser nos bagages avant le check-in ? »</p>
           <span class="section-label">Bozza in francese</span>
-          <p lang="fr">« Bien sûr, Anna. Vous pouvez déposer vos bagages à la réception dès votre arrivée. »</p>
-          <p>“Certo, Anna. Può lasciare i bagagli alla reception appena arriva.”</p>
+          <p lang="fr">« Bien sûr. Vous pouvez déposer vos bagages à la réception dès votre arrivée. »</p>
+          <p>“Certamente. Può lasciare i bagagli alla reception appena arriva.”</p>
         </div>
       </div>
     </section>
@@ -526,7 +508,7 @@
             <details name="connections">
               <summary><span>Homisuite Partner<small>Su configurazione</small></span></summary>
               <div class="handoff">Homisuite<i aria-hidden="true"></i>App Partner</div>
-              <p>Una volta abilitato, il ristorante esterno può accettare o rifiutare la prenotazione dalla sua app.</p>
+              <p>La compagnia di taxi vede le corse assegnate, il ristorante le prenotazioni dei tavoli e la guida quelle delle attività. Ogni partner risponde dalla propria app.</p>
             </details>
             <details name="connections">
               <summary><span>Smart Inbox<small>Su attivazione</small></span></summary>
@@ -536,7 +518,7 @@
             <details name="connections">
               <summary><span>Conferme automatiche ai partner<small>In sviluppo</small></span></summary>
               <div class="handoff">Homisuite<i aria-hidden="true"></i>App Partner</div>
-              <p>Le conferme automatiche sono in sviluppo. Oggi è il ristoratore a rispondere dall’app.</p>
+              <p>La condivisione è già disponibile. La conferma richiede ancora l’intervento del partner.</p>
             </details>
           </div>
         </div>
@@ -657,7 +639,7 @@
           <article class="scene" id="scene-3">
             <div>
               <span class="section-label light">Ospite</span>
-              <h3>Anna vede che è fatta.</h3>
+              <h3>Consegna completata.</h3>
               <p>
                 Anna controlla lo stato dal telefono. Gli asciugamani sono fuori dalla porta e sua figlia dorme
                 ancora.
@@ -708,11 +690,7 @@
         <div>
           <details>
             <summary>Gli ospiti e i partner vedono le stesse informazioni?</summary>
-            <p>
-              Ogni ospite segue le proprie richieste e prenotazioni. Nell’app partner, il ristorante o la guida
-              vede le prenotazioni dei servizi che gestisce. Il personale dell’hotel lavora in base al proprio
-              ruolo.
-            </p>
+            <p>Ogni ospite segue le proprie richieste nella Guest App. Ogni partner vede le prenotazioni dei servizi che gestisce. Per lo staff, l’accesso dipende dal ruolo e dai moduli attivi in hotel.</p>
           </details>
           <details>
             <summary>Serve un PMS per iniziare?</summary>

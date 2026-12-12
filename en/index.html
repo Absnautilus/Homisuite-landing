@@ -95,7 +95,7 @@
             <span>hospitality.</span>
           </h1>
           <p class="lead">One ecosystem, inside and beyond your hotel.</p>
-          <p>Three apps connect staff, guests and local partners. From planning shifts to confirming a ride, each department knows what needs doing and who’s involved.</p>
+          <p>Three apps connect guests, staff and partners. From shift changes to ride confirmations, hotel teams and partners see the updates they need in real time.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#early-access">
               Request early access
@@ -128,7 +128,7 @@
           <div class="message">
             <img src="/assets/bell.webp" width="600" height="548" alt="" />
             <div>
-              <small>Room 204 · Front desk</small>
+              <small>Guest · Room 204</small>
               Welcome back, Anna!
             </div>
           </div>
@@ -143,7 +143,7 @@
             Everything is
             <span>connected.</span>
           </h2>
-          <p>A table for two, three connected apps. Follow Anna’s booking.</p>
+          <p>Anna, the guest in room 204, would like dinner at a local trattoria. Follow her booking from her phone to the restaurant.</p>
         </div>
         <div class="booking" id="benefits">
           <div class="screens">
@@ -234,15 +234,12 @@
             Her stay,
             <span>at her fingertips.</span>
           </h2>
-          <p>
-            As soon as Anna checks into room 204, she can find the Wi-Fi network, breakfast hours and check-out
-            time on her phone.
-          </p>
-          <p>
-            She can reach reception or choose from the services enabled by the hotel. Tonight, she has dinner for
-            two in mind.
-          </p>
-          <a href="#benefits">Back to the booking ↑</a>
+          <p>Anna’s dinner confirmation, breakfast hours, check-out time and Wi-Fi details are all in the Guest App.</p>
+          <p>She can request room service, book an experience or contact the front desk to arrange her journey home.</p>
+          <div class="guest-links">
+            <a href="#benefits">Back to the booking ↑</a>
+            <a href="#transfer">Follow a transfer ↓</a>
+          </div>
         </div>
         <figure>
           <img
@@ -266,7 +263,7 @@
               <span>every stay.</span>
             </h2>
           </div>
-          <p>Seven modules for everyday operations. Each hotel chooses the ones its teams need.</p>
+          <p>Each department works independently. When a request changes hands, the details go with it.</p>
         </div>
         <div class="module-grid">
           <details>
@@ -289,10 +286,10 @@
               </span>
               <span>
                 Housekeeping
-                <span class="module-copy">Follow guest requests from the room to delivery.</span>
+                <span class="module-copy">Room requests reach housekeeping with quantities, notes and status together.</span>
               </span>
             </summary>
-            <p>The person bringing towels to room 204 sees Anna’s note and knows not to knock.</p>
+            <p>Anna asks for two towels. A team member sees “Please don’t knock”, claims the request and marks it complete after delivery. Anna sees the update on her phone.</p>
           </details>
           <details>
             <summary>
@@ -321,12 +318,12 @@
               </span>
               <span>
                 Shifts
-                <span class="module-copy">Plan shifts and check team coverage.</span>
+                <span class="module-copy">Plan coverage and manage leave, absences and shift swaps.</span>
               </span>
             </summary>
-            <p>Before a busy weekend, check who will be at the front desk on Saturday evening.</p>
+            <p>A colleague proposes a swap for Saturday evening. The shift planner can review requests and check which team members are on duty.</p>
           </details>
-          <details>
+          <details id="transfer">
             <summary>
               <span class="module-icon">
                 <svg
@@ -349,13 +346,14 @@
               </span>
               <span>
                 Transfers
-                <span class="module-copy">Arrange rides and track guest journeys.</span>
+                <span class="module-copy">Accept requests and track rides in real time with the transport partner.</span>
               </span>
             </summary>
-            <p>
-              For tomorrow’s six o’clock departure, the front desk can find the pickup time and meeting point in
-              the booking.
-            </p>
+            <ol class="ride-flow">
+              <li><b>Guest</b> Anna asks the front desk for a 6 am ride to the airport.</li>
+              <li><b>Front desk</b> Staff record the request. Tapping “Accept” shares it with the hotel’s connected taxi company without retyping the details.</li>
+              <li><b>Partner</b> The company confirms, assigns a driver and updates the status through to completion. Anna can check the status and driver details via the ride tracking link.</li>
+            </ol>
           </details>
           <details>
             <summary>
@@ -377,13 +375,10 @@
               </span>
               <span>
                 Restaurants
-                <span class="module-copy">Book tables for guests at restaurants outside the hotel.</span>
+                <span class="module-copy">The front desk and local restaurants work from the same booking.</span>
               </span>
             </summary>
-            <p>
-              A family asks for a table for four near the hotel. You contact a local trattoria, record the booking
-              and share the confirmed time with the guests.
-            </p>
+            <p>A connected restaurant receives the request in its app and can add a note, confirm or decline. The front desk sees the response without a follow-up call.</p>
           </details>
           <details>
             <summary>
@@ -404,10 +399,10 @@
               </span>
               <span>
                 Experiences
-                <span class="module-copy">Manage activities, time slots and capacity.</span>
+                <span class="module-copy">Manage time slots, places and bookings with local activity providers.</span>
               </span>
             </summary>
-            <p>An authorised external operator can also follow bookings for the four o’clock vineyard tour.</p>
+            <p>For a vineyard tour, the hotel sets times and capacity. The connected operator sees requests for its own tours and responds in the partner app.</p>
           </details>
           <details>
             <summary>
@@ -428,13 +423,10 @@
               </span>
               <span>
                 Specials
-                <span class="module-copy">Track orders for in-room products and services.</span>
+                <span class="module-copy">Follow each order from the in-room catalogue to delivery.</span>
               </span>
             </summary>
-            <p>
-              A guest orders flowers from the hotel catalogue. The team takes the order and marks it complete
-              after delivery.
-            </p>
+            <p>A guest orders flowers in the Guest App. A team member claims the order and marks it complete after delivery. Colleagues see the updated status in real time.</p>
           </details>
           <details>
             <summary>
@@ -456,13 +448,10 @@
               <span>
                 Smart Inbox
                 <small>On request</small>
-                <span class="module-copy">Draft replies in the guest’s language. You decide what to send.</span>
+                <span class="module-copy">Draft replies in the guest’s language using hotel information.</span>
               </span>
             </summary>
-            <p>
-              A guest asks for directions via Outlook. Review the suggested route, add a local tip and send your
-              reply.
-            </p>
+            <p>Smart Inbox suggests replies to Outlook emails. For WhatsApp, the front desk pastes in the message. Staff decide what to send in both cases.</p>
           </details>
         </div>
         <aside class="access-note" id="access">
@@ -494,8 +483,8 @@
           <span class="section-label">Guest message · Example</span>
           <p lang="fr">« Peut-on laisser nos bagages avant le check-in ? »</p>
           <span class="section-label">Draft in French</span>
-          <p lang="fr">« Bien sûr, Anna. Vous pouvez déposer vos bagages à la réception dès votre arrivée. »</p>
-          <p>“Of course, Anna. You can leave your bags at reception as soon as you arrive.”</p>
+          <p lang="fr">« Bien sûr. Vous pouvez déposer vos bagages à la réception dès votre arrivée. »</p>
+          <p>“Of course. You can leave your bags at reception as soon as you arrive.”</p>
         </div>
       </div>
     </section>
@@ -520,7 +509,7 @@
             <details name="connections">
               <summary><span>Homisuite Partner<small>By configuration</small></span></summary>
               <div class="handoff">Homisuite<i aria-hidden="true"></i>Partner App</div>
-              <p>Once connected, an external restaurant can accept or decline a booking in its app.</p>
+              <p>Taxi companies see their rides, restaurants see table bookings and guides see activity bookings. Each partner responds in the app.</p>
             </details>
             <details name="connections">
               <summary><span>Smart Inbox<small>By activation</small></span></summary>
@@ -530,7 +519,7 @@
             <details name="connections">
               <summary><span>Automatic partner confirmations<small>In development</small></span></summary>
               <div class="handoff">Homisuite<i aria-hidden="true"></i>Partner App</div>
-              <p>Automatic confirmations are in development. Today the restaurant responds in person through the app.</p>
+              <p>Sharing is available now. Confirmation still requires a response from the partner.</p>
             </details>
           </div>
         </div>
@@ -643,7 +632,7 @@
           <article class="scene" id="scene-3">
             <div>
               <span class="section-label light">Guest</span>
-              <h3>Anna sees it’s done.</h3>
+              <h3>Delivery complete.</h3>
               <p>
                 Anna checks the status on her phone. The towels are at the door and her daughter is still asleep.
               </p>
@@ -688,10 +677,7 @@
         <div>
           <details>
             <summary>Do guests and partners see the same information?</summary>
-            <p>
-              Guests track their own requests and bookings. In the partner app, restaurants and guides see
-              bookings for the services they manage. Hotel staff have access according to their role.
-            </p>
+            <p>Guests track their own requests. Partners see bookings for the services they provide. Staff access depends on their role and the modules enabled at the hotel.</p>
           </details>
           <details>
             <summary>Do I need a PMS?</summary>

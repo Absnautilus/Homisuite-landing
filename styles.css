@@ -2005,3 +2005,46 @@ details[open] summary::after {
   .nav-links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
   .capture .confirmed { animation: rise .36s var(--ease-out); }
 }
+
+.guest-links { display: flex; flex-wrap: wrap; column-gap: 22px; }
+#transfer { scroll-margin-top: 90px; }
+.ride-flow {
+  list-style: none;
+  padding: 0 0 22px;
+  margin: 0 0 0 12px;
+  line-height: 1.5;
+  font-size: .96rem;
+  color: var(--muted);
+}
+.ride-flow li { position: relative; padding-left: 24px; }
+.ride-flow li:not(:last-child) { padding-bottom: 18px; }
+.ride-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 100%;
+  width: 2px;
+  background: var(--brand-lilac);
+}
+.ride-flow li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  background: var(--purple);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--lavender);
+}
+.ride-flow b { color: var(--navy); display: block; font-weight: 650; }
+@media (min-width: 540px) {
+  .ride-flow { margin-inline: 30px 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .ride-flow li { animation: rise .4s var(--ease-out) backwards; }
+  details[open] .ride-flow li:nth-child(2) { animation-delay: .08s; }
+  details[open] .ride-flow li:last-child { animation-delay: .16s; }
+}
