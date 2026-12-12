@@ -1,4 +1,7 @@
 :root {
+  --motion-fast: 180ms;
+  --motion-expand: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
   --navy: #16182b;
   --navy-soft: #252742;
@@ -40,9 +43,8 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -104,7 +106,7 @@ img {
 }
 .nav-links {
   align-items: center;
-  color: #656b8c;
+  color: var(--muted);
   font-weight: 600;
   font-size: 0.94rem;
   display: none;
@@ -116,6 +118,12 @@ img {
   border-radius: 16px;
   flex-direction: column;
   gap: 0;
+}
+.nav-links a,
+.lang-switch,
+.sequence button,
+summary {
+  transition: color var(--motion-fast) ease;
 }
 .nav-links a:hover {
   color: var(--purple-2);
@@ -196,12 +204,14 @@ img {
     box-shadow 0.22s ease,
     background 0.18s ease;
 }
-.button:hover {
-  transform: translateY(-2px) scale(1.015);
-}
-.button:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 0.1s;
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+  .button:active {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 0.1s;
+  }
 }
 .button-primary {
   color: var(--paper);
@@ -651,15 +661,15 @@ fieldset.form-step {
 .form-message .icon path,
 .form-message .icon line {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: icon-draw 0.5s ease forwards;
+  stroke-dashoffset: 0;
+  animation: icon-draw 0.5s ease both;
 }
 .form-message .icon path {
   animation-delay: 0.22s;
 }
 @keyframes icon-draw {
-  to {
-    stroke-dashoffset: 0;
+  from {
+    stroke-dashoffset: 1;
   }
 }
 .early-form label > span,
@@ -725,6 +735,24 @@ button:focus-visible {
   padding: 0 14px;
   white-space: nowrap;
   width: 100%;
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .nav-links {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out),
+      display var(--motion-fast) allow-discrete;
+  }
+  .nav-links.open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .nav-links.open {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
 }
 .nav-links.open {
   display: flex;
@@ -804,7 +832,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 97%);
+  background: var(--paper);
   border-bottom: 1px solid var(--border);
 }
 .nav-wrap {
@@ -943,6 +971,18 @@ h3 {
   box-shadow: var(--shadow);
   font-weight: 650;
   letter-spacing: -0.025em;
+}
+@supports (backdrop-filter: blur(1px)) {
+  @media not all and (prefers-reduced-transparency: reduce) {
+    .site-header,
+    .message {
+      background: rgb(255 255 255 / 89%);
+      backdrop-filter: blur(18px) saturate(135%);
+    }
+    .site-header {
+      box-shadow: 0 6px 24px rgb(22 24 43 / 4%);
+    }
+  }
 }
 .message small {
   display: block;
@@ -1332,6 +1372,7 @@ h3 {
   margin: 32px 0 16px;
 }
 .picker button {
+  transition: border-color var(--motion-fast) ease, color var(--motion-fast) ease;
   background: none;
   border: 0;
   border-bottom: 2px solid #ffffff40;
@@ -1372,6 +1413,13 @@ h3 {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 20px;
+}
+.staff-locale button,
+.play-flow {
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+.play-flow:hover {
+  background: var(--purple-2);
 }
 .staff-locale button {
   min-height: 44px;
@@ -1451,11 +1499,8 @@ h3 {
   outline-offset: 2px;
 }
 .module-grid summary::after {
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
-  font-size: 1.4rem;
 }
 .module-icon {
   display: grid;
@@ -1492,15 +1537,19 @@ h3 {
 .module-grid details:last-child {
   grid-column: 1/-1;
 }
-.module-grid details[open] summary,
-.module-grid summary:hover {
+details[open] summary,
+summary:hover {
   color: var(--purple-2);
 }
 @media (prefers-reduced-motion: no-preference) {
   .module-icon {
-    transition: transform 0.25s ease;
+    transition: transform var(--motion-expand) var(--ease-out), box-shadow var(--motion-expand) ease;
   }
-  .module-grid summary:hover .module-icon {
+  .module-grid details[open] .module-icon {
+    box-shadow: 0 6px 14px rgb(143 67 239 / 14%);
+    transform: translateY(-2px);
+  }
+  .module-grid details:not([open]) summary:hover .module-icon {
     transform: rotate(-5deg) scale(1.06);
   }
 }
@@ -1635,12 +1684,44 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary::after {
-  content: "+";
-  font-size: 1.5rem;
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
   color: var(--purple-2);
+  background:
+    linear-gradient(currentColor 0 0) center / 16px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 16px no-repeat;
+  transition: transform var(--motion-expand) var(--ease-out),
+    background-size var(--motion-expand) var(--ease-out);
 }
 details[open] summary::after {
-  content: "−";
+  transform: rotate(180deg);
+  background-size: 16px 2px, 2px 0;
+}
+@media (forced-colors: active) {
+  summary::after {
+    forced-color-adjust: none;
+    color: ButtonText;
+  }
+}
+/* Keep native disclosure semantics and instant toggles on older engines. */
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height var(--motion-expand) var(--ease-out),
+        opacity var(--motion-fast) ease,
+        content-visibility var(--motion-expand) allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
 }
 .cta-card > div > p {
   margin-top: 18px;
@@ -1650,6 +1731,7 @@ details[open] summary::after {
   gap: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scene img[data-view],
   [data-picker] article {
     animation: appear 0.26s ease-out;
   }
