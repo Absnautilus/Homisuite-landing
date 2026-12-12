@@ -239,7 +239,7 @@ summary {
 }
 
 .cta-section {
-  background: var(--navy);
+  background: var(--plum);
   padding: 60px 0;
 }
 .cta-card {
@@ -266,15 +266,7 @@ summary {
   line-height: 1.65;
   max-width: 650px;
 }
-.early-form {
-  align-self: center;
-  background: var(--paper);
-  border: 1px solid var(--purple-soft);
-  color: var(--navy);
-  box-shadow: 0 12px 40px #16182b22;
-  padding: 16px;
-  border-radius: 14px;
-}
+.early-form { align-self: center; }
 .early-form label,
 .early-form .field {
   display: block;
@@ -295,7 +287,7 @@ summary {
 .early-form .field > span > .icon {
   width: 14px;
   height: 14px;
-  color: var(--purple-2);
+  color: var(--brand-lilac);
 }
 .early-form .field-hint {
   font-weight: 500;
@@ -353,14 +345,14 @@ summary {
   transition:
     background 0.2s ease,
     color 0.2s ease;
-  background: var(--lavender);
-  color: var(--purple-2);
+  background: transparent;
+  color: var(--paper);
   border-color: #d9c9ff;
 }
 .form-progress-step.is-active {
   animation: dot-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  background: var(--purple-2);
-  color: var(--paper);
+  background: var(--brand-lilac);
+  color: var(--navy);
 }
 @keyframes dot-pop {
   0% {
@@ -378,14 +370,14 @@ summary {
   height: 3px;
   border-radius: 2px;
   overflow: hidden;
-  background: var(--purple-soft);
+  background: #ffffff45;
 }
 .form-progress-fill {
   display: block;
   height: 100%;
   width: 0;
   transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  background: var(--purple-2);
+  background: var(--brand-lilac);
 }
 .form-progress-label {
   font-size: 0.72rem;
@@ -677,7 +669,7 @@ fieldset.form-step {
 .early-form small,
 .early-form .field-hint,
 .form-progress-label {
-  color: #45425c;
+  color: var(--lavender);
 }
 .early-form input,
 .early-form select,
@@ -688,27 +680,14 @@ fieldset.form-step {
 .early-form input:focus,
 .early-form select:focus,
 .early-form .select-trigger:focus-visible {
-  outline: 2px solid var(--purple-2);
+  outline: 2px solid var(--brand-lilac);
   outline-offset: 2px;
 }
-.early-form .button-light {
-  background: var(--purple-2);
-  color: var(--paper);
-}
-.early-form .button-ghost-light {
-  color: var(--purple-2);
-  border-color: #85809a;
-}
-.cta-card .form-message {
-  color: var(--navy);
-}
-.cta-card .form-message.is-success {
-  color: #146138;
-}
+.early-form .button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.cta-card .form-message { color: var(--paper); }
+.cta-card .form-message.is-success { color: #b7ffdb; }
 .cta-card .form-message.is-error,
-.early-form .field-error {
-  color: #a32232;
-}
+.early-form .field-error { color: #ffd0db; }
 .brand span {
   letter-spacing: -0.055em;
 }
@@ -762,9 +741,21 @@ button:focus-visible {
   display: flex;
   align-items: center;
 }
+.about-link { color: var(--navy); font-size: .96rem; font-weight: 650; }
+.footer-row .about-link { text-decoration: underline; text-underline-offset: 4px; }
+.flag {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #80809955;
+}
+.staff-locale .flag { margin-right: 7px; }
 .lang-switch {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   min-width: 30px;
   margin-left: auto;
@@ -805,7 +796,14 @@ button:focus-visible {
     justify-self: end;
   }
 }
+@media (min-width: 900px) and (max-width: 1050px) {
+  .site-header .nav-wrap { gap: 10px; grid-template-columns: auto 1fr auto auto; }
+  .site-header .nav-links { justify-content: center; }
+  .nav-links a { font-size: .84rem; }
+}
 @media (max-width: 359px) {
+  .nav-wrap .lang-switch { margin-right: 6px; gap: 3px; font-size: .72rem; }
+  .nav-wrap .flag { width: 21px; height: 14px; }
   .site-header .brand {
     font-size: 0.9rem;
     gap: 4px;
@@ -1398,7 +1396,7 @@ h3 {
   margin: 0;
   text-align: center;
 }
-.scene img {
+.scene figure img {
   width: 100%;
   max-width: 390px;
   height: auto;
@@ -1750,13 +1748,14 @@ details[open] summary::after {
     gap: 24px;
     padding: 0;
     display: grid;
-    grid-template-columns: minmax(max-content, 1fr) auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr auto;
   }
   .nav-links {
     position: static;
     display: flex;
     flex-direction: row;
-    gap: clamp(14px, 1.8vw, 26px);
+    gap: clamp(12px, 1.55vw, 24px);
+    white-space: nowrap;
     padding: 0;
     box-shadow: none;
   }
