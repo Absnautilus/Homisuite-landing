@@ -12,4 +12,6 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://www.homisuite.com/chi-siamo/</loc></url>
+  <url><loc>https://www.homisuite.com/en/about/</loc></url>
 </urlset>
