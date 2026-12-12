@@ -1824,7 +1824,9 @@ details[open] summary::after {
   color: var(--paper);
 }
 .horizon h2 { color: inherit; max-width: 22ch; }
-.horizon p { margin: 28px 0; }
+.horizon p { margin-top: 28px; }
+.horizon strong { color: var(--brand-lilac); font-weight: 650; }
+.horizon .button { margin-top: 28px; }
 @media (min-width: 760px) {
   .chapter { grid-template-columns: 1fr 1fr; column-gap: 8%; }
 
