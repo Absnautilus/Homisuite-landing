@@ -66,7 +66,7 @@
 
       <nav id="navigation" class="nav-links" aria-label="Navigazione principale">
         <a href="#ecosistema">Ecosistema</a>
-        <a href="#vantaggi">Le tre app</a>
+        <a href="#guest-app">Guest App</a>
         <a href="#moduli">Moduli</a>
         <a href="#come-funziona">Integrazioni</a>
         <a href="#prodotto">Lingue</a>
@@ -136,64 +136,122 @@
         </div>
       </div>
     </section>
-    <section class="section ecosystem" id="ecosistema">
-      <div class="container ecosystem-grid">
-        <div>
+    <section class="section ecosystem" id="ecosistema" data-step="0">
+      <div class="container">
+        <div class="connection-intro">
           <span class="section-label">L’ecosistema Homisuite</span>
           <h2 lang="en">
             Everything is
             <span>connected.</span>
           </h2>
-          <p>Dalla reception alla camera 204, fino alla trattoria. Scegli un punto di vista.</p>
+          <p>Un tavolo per due, tre app collegate. Segui la prenotazione di Anna.</p>
         </div>
-        <div class="triptych" hidden>
-          <button type="button" aria-controls="role-0">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">01</span>
-              Hotel
-            </span>
-          </button>
-          <button type="button" aria-controls="role-1">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">02</span>
-              Ospiti
-            </span>
-          </button>
-          <button type="button" aria-controls="role-2">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">03</span>
-              Partner
-            </span>
-          </button>
-        </div>
-        <div class="perspectives" aria-live="polite">
-          <article id="role-0">
-            <h3>Il turno cambia. Il lavoro continua.</h3>
-            <p>
-              La reception ritrova le prenotazioni da confermare, housekeeping le richieste in corso. Chi
-              organizza i turni controlla le coperture.
-            </p>
-            <a href="#moduli">Esplora i sette moduli ↓</a>
-          </article>
-          <article id="role-1">
-            <h3>Tutto parte da un gesto.</h3>
-            <p>
-              Dal telefono, l’ospite può chiedere un servizio, prenotare un’esperienza o seguire un transfer. Vede
-              i servizi che l’hotel ha attivato.
-            </p>
-            <a href="#guest-app">Apri l’anteprima della Guest App ↓</a>
-          </article>
-          <article id="role-2">
-            <h3>La risposta arriva da chi offre il servizio.</h3>
-            <p>
-              Il ristorante esterno o la guida accede alle proprie prenotazioni e può rispondere direttamente. Lo
-              staff ne segue lo stato.
-            </p>
-            <a href="#vantaggi">Guarda le tre app ↓</a>
-          </article>
+        <div class="booking" id="vantaggi">
+          <div class="screens">
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  App ospiti
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-it.webp"
+                    width="720"
+                    height="196"
+                    alt="Trattoria Oliva, 14 maggio alle 20, due persone. In attesa."
+                  />
+                  <img
+                    class="confirmed"
+                    loading="lazy"
+                    src="/assets/confirmed-it.webp"
+                    width="720"
+                    height="196"
+                    alt="Trattoria Oliva, ore 20. Prenotazione confermata."
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  App staff
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-hotel.webp"
+                    width="732"
+                    height="292"
+                    alt="Nuova richiesta di Anna, camera 204. Il team può prenderla in carico."
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  App partner
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-partner.webp"
+                    width="720"
+                    height="428"
+                    alt="Richiesta di Anna per due persone. Il partner può aggiungere una nota, rifiutare o confermare."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sequence" hidden>
+            <button type="button" aria-controls="moment-0">Ospite</button>
+            <button type="button" aria-controls="moment-1">Staff</button>
+            <button type="button" aria-controls="moment-2">Partner</button>
+            <button type="button" aria-controls="moment-3">Conferma</button>
+          </div>
+          <div class="commentary">
+            <div aria-live="polite" aria-atomic="true">
+              <div id="moment-0">
+                <strong>Anna sceglie la Trattoria Oliva.</strong>
+                <p>Dalla camera 204 chiede un tavolo per due alle 20. La richiesta appare come «In attesa».</p>
+              </div>
+              <div id="moment-1">
+                <strong>La reception vede la richiesta.</strong>
+                <p>
+                  Orario, nome e numero di camera sono già nella lista delle prenotazioni. Il team può prenderla
+                  in carico.
+                </p>
+              </div>
+              <div id="moment-2">
+                <strong>La trattoria risponde.</strong>
+                <p>
+                  Il ristoratore abilitato può confermare o rifiutare dalla sua app. Per Anna c’è posto, così
+                  conferma.
+                </p>
+              </div>
+              <div id="moment-3">
+                <strong>Il tavolo è confermato.</strong>
+                <p>Anna ritrova la conferma nella Guest App. Può uscire a cena senza passare dalla reception.</p>
+              </div>
+            </div>
+            <button
+              hidden
+              class="play-flow"
+              type="button"
+              data-play="Avvia demo"
+              data-stop="Pausa"
+              data-again="Rivedi demo"
+            ></button>
+          </div>
+          <small>Schermate delle app con dati di esempio.</small>
         </div>
       </div>
     </section>
@@ -213,7 +271,7 @@
             Se le serve qualcosa, può contattare la reception o scegliere tra i servizi che l’hotel ha attivato.
             Per stasera ha in mente una cena per due.
           </p>
-          <a href="#vantaggi">Segui la prenotazione di Anna ↓</a>
+          <a href="#vantaggi">Rivedi la prenotazione ↑</a>
         </div>
         <figure>
           <img
@@ -225,80 +283,6 @@
           />
           <figcaption>Guest App · Hotel e dati di esempio</figcaption>
         </figure>
-      </div>
-    </section>
-    <section class="benefits" id="vantaggi" aria-labelledby="apps-title">
-      <div class="container">
-        <span class="section-label">Le tre app di Homisuite</span>
-        <h2 id="apps-title">
-          Un tavolo per due.
-          <span>Tre punti di vista.</span>
-        </h2>
-        <ol class="app-views">
-          <li>
-            <h3>
-              <span aria-hidden="true">01</span>
-              App ospiti
-            </h3>
-            <div>
-              <strong>Anna chiede un tavolo.</strong>
-              <p>
-                Dall’app dell’hotel sceglie la trattoria, indica due persone per le 20 e segue lo stato della
-                prenotazione.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-it.webp"
-              width="720"
-              height="196"
-              alt="Trattoria Oliva, 14 maggio alle 20, due persone. In attesa."
-            />
-          </li>
-          <li>
-            <h3>
-              <span aria-hidden="true">02</span>
-              App staff
-            </h3>
-            <div>
-              <strong>La reception è aggiornata.</strong>
-              <p>
-                Il team vede la richiesta della camera 204 insieme alle altre prenotazioni. Anche chi inizia il
-                turno sa cosa resta da confermare.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-hotel.webp"
-              width="732"
-              height="292"
-              alt="Nuova richiesta di Anna, camera 204. Il team può prenderla in carico."
-            />
-          </li>
-          <li>
-            <h3>
-              <span aria-hidden="true">03</span>
-              App partner
-            </h3>
-            <div>
-              <strong>La trattoria risponde.</strong>
-              <p>
-                Con Homisuite Partner, il ristoratore abilitato può confermare o rifiutare e aggiungere una nota.
-                Anna vede l’esito nella sua app.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-partner.webp"
-              width="720"
-              height="428"
-              alt="Richiesta di Anna per due persone. Il partner può aggiungere una nota, rifiutare o confermare."
-            />
-          </li>
-        </ol>
-        <p class="view-note">
-          Viste delle app con dati di esempio. L’accesso dei partner è configurato dall’hotel.
-        </p>
       </div>
     </section>
     <section class="section catalog" id="moduli">

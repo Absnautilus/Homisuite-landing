@@ -60,17 +60,54 @@ if (route && 'IntersectionObserver' in window) {
   observer.observe(route);
 }
 
-const triptych = document.querySelector('.triptych');
-const roles = triptych.querySelectorAll('button');
-function showPerspective(active) {
-  roles.forEach(button => {
-    button.setAttribute('aria-pressed', String(button === active));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+const ecosystem = document.querySelector('.ecosystem');
+const sequence = ecosystem.querySelector('.sequence');
+const steps = [...sequence.querySelectorAll('button')];
+const screens = ecosystem.querySelectorAll('.device');
+const play = ecosystem.querySelector('.play-flow');
+let currentStep = 0;
+let playback;
+function displayMoment(index) {
+  currentStep = index;
+  ecosystem.dataset.step = index;
+  sequence.style.setProperty('--position', (12.5 + index * 25) + '%');
+  steps.forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(index === i));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = index !== i;
   });
+  screens.forEach((screen, i) => {
+    screen.classList.toggle('active', i === index % screens.length);
+    screen.setAttribute('aria-hidden', String(index === steps.length - 1 && i !== 0));
+  });
+  play.textContent = playback ? play.dataset.stop : index === steps.length - 1 ? play.dataset.again : play.dataset.play;
 }
-roles.forEach(button => button.addEventListener('click', () => showPerspective(button)));
-showPerspective(roles[0]);
-triptych.hidden = false;
+function stopFlow() {
+  clearInterval(playback);
+  playback = null;
+  play.removeAttribute('data-running');
+}
+steps.forEach((button, i) => button.addEventListener('click', () => {
+  stopFlow();
+  displayMoment(i);
+}));
+play.addEventListener('click', () => {
+  if (playback) {
+    stopFlow();
+    displayMoment(currentStep);
+    return;
+  }
+  const booking = ecosystem.querySelector('.booking');
+  booking.scrollIntoView({ block: 'start' });
+  play.setAttribute('data-running', '');
+  playback = setInterval(() => {
+    if (currentStep === steps.length - 2) stopFlow();
+    displayMoment(currentStep + 1);
+  }, 4200);
+  displayMoment(currentStep === steps.length - 1 ? 0 : currentStep);
+});
+ecosystem.classList.add('enhanced');
+displayMoment(0);
+sequence.hidden = play.hidden = false;
 
 // The request stages remain readable when scripting is unavailable.
 document.querySelectorAll('[data-picker]').forEach((group) => {

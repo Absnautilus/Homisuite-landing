@@ -67,7 +67,7 @@
 
       <nav id="navigation" class="nav-links" aria-label="Main navigation">
         <a href="#ecosystem">Ecosystem</a>
-        <a href="#benefits">The three apps</a>
+        <a href="#guest-app">Guest App</a>
         <a href="#modules">Modules</a>
         <a href="#how-it-works">Integrations</a>
         <a href="#product">Languages</a>
@@ -137,64 +137,124 @@
         </div>
       </div>
     </section>
-    <section class="section ecosystem" id="ecosystem">
-      <div class="container ecosystem-grid">
-        <div>
+    <section class="section ecosystem" id="ecosystem" data-step="0">
+      <div class="container">
+        <div class="connection-intro">
           <span class="section-label">The Homisuite ecosystem</span>
           <h2 lang="en">
             Everything is
             <span>connected.</span>
           </h2>
-          <p>From the front desk to room 204 and out to the trattoria. Choose a perspective.</p>
+          <p>A table for two, three connected apps. Follow Anna’s booking.</p>
         </div>
-        <div class="triptych" hidden>
-          <button type="button" aria-controls="role-0">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">01</span>
-              Hotel
-            </span>
-          </button>
-          <button type="button" aria-controls="role-1">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">02</span>
-              Guests
-            </span>
-          </button>
-          <button type="button" aria-controls="role-2">
-            <span class="still" aria-hidden="true"></span>
-            <span class="role-title">
-              <span aria-hidden="true">03</span>
-              Partners
-            </span>
-          </button>
-        </div>
-        <div class="perspectives" aria-live="polite">
-          <article id="role-0">
-            <h3>A new shift picks up where the last left off.</h3>
-            <p>
-              Reception sees bookings awaiting confirmation. Housekeeping sees open requests. Shift planners can
-              check coverage.
-            </p>
-            <a href="#modules">Explore all seven modules ↓</a>
-          </article>
-          <article id="role-1">
-            <h3>It starts with a tap.</h3>
-            <p>
-              Guests can request a service, book an experience or track a transfer from their phone. They see the
-              services your hotel enables.
-            </p>
-            <a href="#guest-app">Preview the Guest App ↓</a>
-          </article>
-          <article id="role-2">
-            <h3>The people providing the service can reply.</h3>
-            <p>
-              A local restaurant or guide can access and respond to their own bookings. Hotel staff can follow the
-              status.
-            </p>
-            <a href="#benefits">See the three apps ↓</a>
-          </article>
+        <div class="booking" id="benefits">
+          <div class="screens">
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Guest app
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-en.webp"
+                    width="720"
+                    height="184"
+                    alt="Trattoria Oliva, May 14 at 8 pm, two guests. Pending."
+                  />
+                  <img
+                    class="confirmed"
+                    loading="lazy"
+                    src="/assets/confirmed-en.webp"
+                    width="720"
+                    height="184"
+                    alt="Trattoria Oliva, 8 pm. Booking confirmed."
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Staff app
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-hotel.webp"
+                    width="732"
+                    height="292"
+                    alt="New request from Anna in room 204. Staff can claim it."
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="device">
+              <div class="display">
+                <div class="speaker"></div>
+                <h3>
+                  <img src="/assets/brand/mark.svg" alt="" />
+                  Partner app
+                </h3>
+                <div class="capture">
+                  <img
+                    loading="lazy"
+                    src="/assets/table-partner.webp"
+                    width="720"
+                    height="428"
+                    alt="Anna’s request for two guests. The partner can add a note, decline or confirm."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sequence" hidden>
+            <button type="button" aria-controls="moment-0">Guest</button>
+            <button type="button" aria-controls="moment-1">Staff</button>
+            <button type="button" aria-controls="moment-2">Partner</button>
+            <button type="button" aria-controls="moment-3">Confirmed</button>
+          </div>
+          <div class="commentary">
+            <div aria-live="polite" aria-atomic="true">
+              <div id="moment-0">
+                <strong>Anna picks Trattoria Oliva.</strong>
+                <p>From room 204 she requests a table for two at 8 pm. Her booking appears as pending.</p>
+              </div>
+              <div id="moment-1">
+                <strong>The front desk sees the request.</strong>
+                <p>
+                  The time, name and room number are already in the booking queue, ready for the team to pick up.
+                </p>
+              </div>
+              <div id="moment-2">
+                <strong>The restaurant replies.</strong>
+                <p>
+                  The connected restaurant can accept or decline in the partner app. A table is available, so they
+                  confirm.
+                </p>
+              </div>
+              <div id="moment-3">
+                <strong>Dinner is confirmed.</strong>
+                <p>
+                  Anna sees the confirmation in her Guest App. She can head straight to dinner without stopping at
+                  reception.
+                </p>
+              </div>
+            </div>
+            <button
+              hidden
+              class="play-flow"
+              type="button"
+              data-play="Play demo"
+              data-stop="Pause"
+              data-again="Replay demo"
+            ></button>
+          </div>
+          <small>Sample data. Staff and partner screens shown in Italian.</small>
         </div>
       </div>
     </section>
@@ -214,7 +274,7 @@
             She can reach reception or choose from the services enabled by the hotel. Tonight, she has dinner for
             two in mind.
           </p>
-          <a href="#benefits">Follow Anna’s booking ↓</a>
+          <a href="#benefits">Back to the booking ↑</a>
         </div>
         <figure>
           <img
@@ -226,81 +286,6 @@
           />
           <figcaption>Guest App · Sample hotel and stay</figcaption>
         </figure>
-      </div>
-    </section>
-    <section class="benefits" id="benefits" aria-labelledby="apps-title">
-      <div class="container">
-        <span class="section-label">The three Homisuite apps</span>
-        <h2 id="apps-title">
-          A table for two.
-          <span>Three perspectives.</span>
-        </h2>
-        <ol class="app-views">
-          <li>
-            <h3>
-              <span aria-hidden="true">01</span>
-              Guest app
-            </h3>
-            <div>
-              <strong>Anna requests a table.</strong>
-              <p>
-                In the hotel’s guest app, Anna picks a trattoria, requests a table for two at 8 pm and tracks her
-                booking.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-en.webp"
-              width="720"
-              height="184"
-              alt="Trattoria Oliva, May 14 at 8 pm, two guests. Pending."
-            />
-          </li>
-          <li>
-            <h3>
-              <span aria-hidden="true">02</span>
-              Staff app
-            </h3>
-            <div>
-              <strong>Reception stays in the loop.</strong>
-              <p>
-                The team sees room 204’s request alongside other bookings. The next shift knows what still needs
-                confirmation.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-hotel.webp"
-              width="732"
-              height="292"
-              alt="New request from Anna in room 204. Staff can claim it."
-            />
-          </li>
-          <li>
-            <h3>
-              <span aria-hidden="true">03</span>
-              Partner app
-            </h3>
-            <div>
-              <strong>The trattoria replies.</strong>
-              <p>
-                With Homisuite Partner, the connected restaurant can confirm or decline and add a note. Anna sees
-                the result in her app.
-              </p>
-            </div>
-            <img
-              loading="lazy"
-              src="/assets/table-partner.webp"
-              width="720"
-              height="428"
-              alt="Anna’s request for two guests. The partner can add a note, decline or confirm."
-            />
-          </li>
-        </ol>
-        <p class="view-note">
-          App views with sample data. Staff and partner screens shown in Italian. The hotel sets up partner
-          access.
-        </p>
       </div>
     </section>
     <section class="section catalog" id="modules">
