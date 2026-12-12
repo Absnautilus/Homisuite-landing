@@ -949,6 +949,7 @@ h3 {
   position: relative;
 }
 .people {
+  height: auto;
   width: 100%;
   aspect-ratio: 1.08;
   object-fit: cover;
@@ -991,6 +992,7 @@ h3 {
   letter-spacing: normal;
 }
 .message img {
+  height: auto;
   width: 2.6em;
 }
 .ecosystem {
@@ -1937,4 +1939,69 @@ details[open] summary::after {
   @keyframes rise { from { opacity: .4; transform: translateY(18px); } }
   @keyframes unfold { from { transform: translateX(6%); opacity: .05; } }
   @keyframes draw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 1; } }
+}
+
+/* Access and contact information */
+.access-note {
+  display: grid;
+  gap: 20px;
+  margin-top: clamp(32px, 5vw, 64px);
+  padding: clamp(22px, 4vw, 46px);
+  background: var(--lavender);
+  border-radius: 24px;
+  scroll-margin-top: 92px;
+}
+.access-note .section-label { margin-bottom: 10px; }
+.access-note p { color: var(--text); text-wrap: pretty; }
+.access-note p + p { margin-top: 12px; }
+@media (min-width: 760px) {
+  .access-note { grid-template-columns: 2fr 3fr; gap: 6%; }
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--purple-2);
+  margin-top: 8px;
+  font-weight: 600;
+}
+.contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.data-note {
+  border: 0;
+  border-top: 1px solid #ffffff3d;
+  margin-top: 18px;
+  padding: 6px 0 0;
+}
+.data-note summary, .data-note[open] summary, .data-note summary::after { color: var(--lavender); }
+.data-note summary {
+  font-size: .9rem;
+  font-weight: 550;
+  letter-spacing: normal;
+}
+.data-note p { font-size: .9rem; }
+.data-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.data-note :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome .message { animation: rise .6s .12s var(--ease-out) backwards; }
+  .hero-actions .icon, .early-form .icon-arrow-right { transition: transform var(--motion-fast) var(--ease-out); }
+  .hero-actions .button:hover .icon, .early-form button:hover .icon-arrow-right { transform: translateX(3px); }
+  .nav-links a { position: relative; }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 3px;
+    height: 2px;
+    background: var(--purple);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-expand) var(--ease-out);
+  }
+  .nav-links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .capture .confirmed { animation: rise .36s var(--ease-out); }
 }

@@ -95,10 +95,7 @@
             <span>hospitality.</span>
           </h1>
           <p class="lead">One ecosystem, inside and beyond your hotel.</p>
-          <p>
-            Plan shifts, reply to guests and coordinate local services. Homisuite connects three dedicated apps
-            for staff, guests and partners, leaving more time for hospitality.
-          </p>
+          <p>Three apps connect staff, guests and local partners. From planning shifts to confirming a ride, each department knows what needs doing and who’s involved.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#early-access">
               Request early access
@@ -121,7 +118,7 @@
         </div>
         <div class="welcome">
           <img
-            class="people"
+            class="people" width="1200" height="1200"
             src="/assets/welcome.webp"
             srcset="/assets/welcome-sm.webp 640w, /assets/welcome.webp 1200w"
             sizes="(min-width:900px) 46vw, 90vw"
@@ -129,7 +126,7 @@
             alt="A receptionist and guest share a smile at check-in"
           />
           <div class="message">
-            <img src="/assets/bell.webp" alt="" />
+            <img src="/assets/bell.webp" width="600" height="548" alt="" />
             <div>
               <small>Room 204 · Front desk</small>
               Welcome back, Anna!
@@ -269,7 +266,7 @@
               <span>every stay.</span>
             </h2>
           </div>
-          <p>Seven modules. Enable the ones your hotel needs and choose who can use them.</p>
+          <p>Seven modules for everyday operations. Each hotel chooses the ones its teams need.</p>
         </div>
         <div class="module-grid">
           <details>
@@ -468,6 +465,16 @@
             </p>
           </details>
         </div>
+        <aside class="access-note" id="access">
+          <div>
+            <span class="section-label">Roles and permissions</span>
+            <h3>Who can do what?</h3>
+          </div>
+          <div>
+            <p>Each property has its own set of active modules. A team member’s role determines what they can do within those modules.</p>
+            <p>With Transfers enabled, a receptionist can book a ride for a guest without having permission to change hotel settings.</p>
+          </div>
+        </aside>
       </div>
     </section>
     <section class="section intelligence" id="smart-inbox">
@@ -498,7 +505,7 @@
         <div>
           <span class="section-label">Integrations</span>
           <h2>Built around your hotel.</h2>
-          <p>Choose modules and permissions for each role. Explore how the apps work together.</p>
+          <p>Start with or without a PMS. See what’s available, what needs setup and what’s in development.</p>
           <div class="route">
             <details name="connections">
               <summary><span>Housekeeping requests<small>Available</small></span></summary>
@@ -674,7 +681,10 @@
     </section>
     <section class="section" id="faq">
       <div class="container pair">
-        <h2>Frequently asked questions</h2>
+        <div>
+          <h2>Frequently asked questions</h2>
+          <a class="contact-link" href="mailto:info@homisuite.com">info@homisuite.com</a>
+        </div>
         <div>
           <details>
             <summary>Do guests and partners see the same information?</summary>
@@ -709,8 +719,8 @@
       <div class="container cta-card">
         <div>
           <span class="section-label light">EARLY ACCESS</span>
-          <h2>We're building homisuite together with hotels.</h2>
-          <p>Your input matters. We're looking for properties who want to try the product early and help us build something genuinely useful for day-to-day operations.</p>
+          <h2>Be among the first to try Homisuite.</h2>
+          <p>Which part of your day would you like to simplify? Tell us in two steps. We’ll get in touch to discuss how your team could try Homisuite.</p>
         </div>
         <form class="early-form" id="earlyForm" novalidate>
           <div class="form-progress" role="status" aria-live="polite">
@@ -724,11 +734,11 @@
             <legend class="sr-only">Your details</legend>
             <label>
               <span><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Work email</span>
-              <input type="email" name="email" placeholder="name@hotel.com" autocomplete="email" required />
+              <input type="email" name="email" maxlength="254" pattern=".+@.+\..+" placeholder="name@hotel.com" autocomplete="email" required />
             </label>
             <label>
               <span><svg class="icon icon-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Hotel</span>
-              <input type="text" name="hotel_name" placeholder="Property name" autocomplete="organization" required />
+              <input type="text" name="hotel_name" maxlength="200" pattern=".*\S.*" placeholder="Property name" autocomplete="organization" required />
             </label>
             <label class="consent">
               <input type="checkbox" name="marketing_consent" />
@@ -798,7 +808,11 @@
           </fieldset>
 
           <p class="form-message" id="earlyFormMessage" role="status" aria-live="polite"></p>
-          <small>We’ll use your details to handle your early access request.</small>
+          <details class="data-note">
+            <summary>How are my details used?</summary>
+            <p>Homisuite uses your email, role, hotel details and answers to handle your request. It also records the page you submit from, any campaign tags and your email preference. You can apply without signing up for marketing emails.</p>
+            <a href="mailto:info@homisuite.com">info@homisuite.com</a>
+          </details>
         </form>
       </div>
     </section>

@@ -8,7 +8,7 @@ const STRINGS = {
     selectAnOption: 'Seleziona un’opzione.',
     step: (n) => `Passo ${n} di 2`,
     sending: 'Invio in corso…',
-    submitDefault: 'Richiedi early access',
+    submitDefault: 'Richiedi l’accesso',
     successCreated: 'Richiesta ricevuta. Ti contatteremo presto.',
     successUpdated: 'Richiesta ricevuta. Abbiamo aggiornato i tuoi dati.',
     error: 'Non siamo riusciti a inviare la richiesta. Riprova tra poco.',
@@ -135,7 +135,7 @@ function captureUtmParams() {
   UTM_KEYS.forEach((key) => {
     const value = params.get(key);
     if (value) {
-      found[key] = value;
+      found[key] = value.slice(0, 250);
       hasAny = true;
     }
   });

@@ -94,10 +94,7 @@
             <span>hospitality.</span>
           </h1>
           <p class="lead">Un unico ecosistema, dentro e fuori l’hotel.</p>
-          <p>
-            Organizza i turni, rispondi agli ospiti e coordina i partner esterni. Homisuite collega tre app
-            dedicate a staff, ospiti e partner, per lasciare più tempo all’accoglienza.
-          </p>
+          <p>Tre app collegano staff, ospiti e partner esterni. Dalla pianificazione dei turni alla conferma di un transfer, ogni reparto sa cosa fare e con chi coordinarsi.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#early-access">
               Richiedi l’accesso
@@ -120,7 +117,7 @@
         </div>
         <div class="welcome">
           <img
-            class="people"
+            class="people" width="1200" height="1200"
             src="/assets/welcome.webp"
             srcset="/assets/welcome-sm.webp 640w, /assets/welcome.webp 1200w"
             sizes="(min-width:900px) 46vw, 90vw"
@@ -128,7 +125,7 @@
             alt="Un sorriso tra la receptionist e un’ospite al check-in"
           />
           <div class="message">
-            <img src="/assets/bell.webp" alt="" />
+            <img src="/assets/bell.webp" width="600" height="548" alt="" />
             <div>
               <small>Camera 204 · Reception</small>
               Bentornata, Anna!
@@ -252,7 +249,7 @@
             width="750"
             height="1204"
             loading="lazy"
-            alt="Hotel Aurora, camera 204. Check-out alle 11, colazione dalle 7 alle 10:30, servizi Housekeeping e Ristorazione, contatti via telefono, email e WhatsApp."
+            alt="Hotel Aurora, camera 204. Check-out alle 11, colazione dalle 7 alle 10:30, housekeeping e prenotazioni al ristorante, contatti via telefono, email e WhatsApp."
           />
           <figcaption>Guest App · Hotel e dati di esempio</figcaption>
         </figure>
@@ -268,7 +265,7 @@
               <span>ogni soggiorno.</span>
             </h2>
           </div>
-          <p>Sette moduli. Attiva quelli che servono al tuo hotel e scegli chi può usarli.</p>
+          <p>Sette moduli per organizzare il lavoro di ogni giorno. Ogni hotel sceglie quelli più adatti ai propri reparti.</p>
         </div>
         <div class="module-grid">
           <details>
@@ -474,6 +471,16 @@
             </p>
           </details>
         </div>
+        <aside class="access-note" id="access">
+          <div>
+            <span class="section-label">Ruoli e permessi</span>
+            <h3>Chi può fare cosa?</h3>
+          </div>
+          <div>
+            <p>Ogni struttura ha i suoi moduli attivi. Il ruolo assegnato a ciascun collega determina quali operazioni può svolgere.</p>
+            <p>Con il modulo Transfer attivo, la reception può prenotare un’auto per un ospite senza avere accesso alle impostazioni dell’hotel.</p>
+          </div>
+        </aside>
       </div>
     </section>
     <section class="section intelligence" id="smart-inbox">
@@ -504,7 +511,7 @@
         <div>
           <span class="section-label">Integrazioni</span>
           <h2>Su misura per il tuo hotel.</h2>
-          <p>Scegli moduli e permessi per ogni ruolo. Apri una voce per vedere come dialogano le app.</p>
+          <p>Puoi iniziare anche senza un PMS. Scopri quali servizi sono disponibili, quali richiedono una configurazione e cosa è in sviluppo.</p>
           <div class="route">
             <details name="connections">
               <summary><span>Richieste Housekeeping<small>Disponibili</small></span></summary>
@@ -694,7 +701,10 @@
     </section>
     <section class="section" id="faq">
       <div class="container pair">
-        <h2>Domande frequenti</h2>
+        <div>
+          <h2>Domande frequenti</h2>
+          <a class="contact-link" href="mailto:info@homisuite.com">info@homisuite.com</a>
+        </div>
         <div>
           <details>
             <summary>Gli ospiti e i partner vedono le stesse informazioni?</summary>
@@ -733,8 +743,8 @@
       <div class="container cta-card">
         <div>
           <span class="section-label light">EARLY ACCESS</span>
-          <h2>Stiamo costruendo homisuite insieme agli hotel.</h2>
-          <p>Le tue idee contano. Cerchiamo strutture che vogliano provare il prodotto in anteprima e aiutarci a costruire uno strumento davvero utile nell’operatività quotidiana.</p>
+          <h2>Il tuo hotel tra i primi a provare Homisuite.</h2>
+          <p>Quale parte del lavoro vorresti semplificare? Raccontacelo in due passaggi. Ti contatteremo per valutare insieme come provare Homisuite nella tua struttura.</p>
         </div>
         <form class="early-form" id="earlyForm" novalidate>
           <div class="form-progress" role="status" aria-live="polite">
@@ -748,15 +758,15 @@
             <legend class="sr-only">I tuoi dati</legend>
             <label>
               <span><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Email di lavoro</span>
-              <input type="email" name="email" placeholder="nome@hotel.it" autocomplete="email" required />
+              <input type="email" name="email" maxlength="254" pattern=".+@.+\..+" placeholder="nome@hotel.it" autocomplete="email" required />
             </label>
             <label>
               <span><svg class="icon icon-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Hotel</span>
-              <input type="text" name="hotel_name" placeholder="Nome struttura" autocomplete="organization" required />
+              <input type="text" name="hotel_name" maxlength="200" pattern=".*\S.*" placeholder="Nome struttura" autocomplete="organization" required />
             </label>
             <label class="consent">
               <input type="checkbox" name="marketing_consent" />
-              Desidero ricevere via email novità e offerte di homisuite (facoltativo).
+              Desidero ricevere via email novità e offerte di Homisuite (facoltativo).
             </label>
             <button class="button button-light" type="button" id="earlyFormNext">
               Continua
@@ -815,14 +825,18 @@
                 Indietro
               </button>
               <button class="button button-light" type="submit" id="earlyFormSubmit">
-                <span class="btn-label">Richiedi early access</span>
+                <span class="btn-label">Richiedi l’accesso</span>
                 <svg class="icon icon-loader-2 spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
               </button>
             </div>
           </fieldset>
 
           <p class="form-message" id="earlyFormMessage" role="status" aria-live="polite"></p>
-          <small>Useremo i tuoi dati per gestire la richiesta di accesso anticipato.</small>
+          <details class="data-note">
+            <summary>Come vengono usati i dati del modulo?</summary>
+            <p>Homisuite usa la tua email, il ruolo, i dati della struttura e le risposte per gestire la richiesta. Registra anche la pagina di invio, gli eventuali dati della campagna di provenienza e la tua scelta sulle email promozionali. Puoi richiedere l’accesso senza iscriverti.</p>
+            <a href="mailto:info@homisuite.com">info@homisuite.com</a>
+          </details>
         </form>
       </div>
     </section>
