@@ -1023,9 +1023,6 @@ h3 {
   font-size: 0.8rem;
   color: var(--brand-lilac);
 }
-.catalog {
-  background: linear-gradient(165deg, var(--lavender), var(--paper));
-}
 .catalog-heading {
   display: grid;
   gap: 14px;
@@ -1044,32 +1041,34 @@ h3 {
 }
 .module-grid {
   display: grid;
-  gap: 14px;
+  gap: 0;
   align-items: start;
 }
 .module-grid details {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 22px;
+  border: 0;
   padding: 0;
-  box-shadow: 0 12px 38px #351b4c0c;
 }
 .module-grid summary {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 10px;
-  padding: 18px 14px;
-  border-radius: inherit;
+  padding: 18px 0;
   font-size: 1.12rem;
+}
+.module-grid summary:focus-visible {
+  outline: none;
+}
+.module-grid summary:focus-visible::after {
+  border-radius: 50%;
+  outline: 2px solid var(--purple-2);
+  outline-offset: 2px;
 }
 .module-grid summary::after {
   display: grid;
   place-items: center;
-  border-radius: 50%;
   width: 26px;
   height: 26px;
-  background: var(--lavender);
-  font-size: 1.25rem;
+  font-size: 1.4rem;
 }
 .module-icon {
   display: grid;
@@ -1100,16 +1099,15 @@ h3 {
   color: var(--purple-2);
 }
 .module-grid details p {
-  margin: 0 20px;
-  padding: 16px 0 20px;
-  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 0 0 20px 52px;
 }
 .module-grid details:last-child {
   grid-column: 1/-1;
 }
-.module-grid details:is(:hover, [open]) {
-  border-color: var(--brand-lilac);
-  box-shadow: var(--shadow);
+.module-grid details[open] summary,
+.module-grid summary:hover {
+  color: var(--purple-2);
 }
 @media (prefers-reduced-motion: no-preference) {
   .module-icon {
@@ -1121,10 +1119,12 @@ h3 {
 }
 @media (min-width: 540px) {
   .module-grid summary {
-    padding: 24px;
-    min-height: 144px;
+    padding: 22px 0;
     gap: 18px;
     font-size: 1.22rem;
+  }
+  .module-grid details p {
+    padding-inline: 78px 52px;
   }
   .module-icon {
     width: 60px;
@@ -1138,16 +1138,13 @@ h3 {
 }
 @media (min-width: 850px) {
   .catalog-heading {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: end;
+    grid-template-columns: 1.75fr 1fr;
+    align-items: center;
     gap: 40px;
   }
   .module-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .module-grid details:last-child summary {
-    min-height: 112px;
+    column-gap: 7%;
   }
 }
 .route li {
