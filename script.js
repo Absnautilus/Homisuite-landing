@@ -30,91 +30,73 @@ const navLinks = document.querySelector('.nav-links');
 menuToggle?.addEventListener('click', () => {
   const open = navLinks.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (open) navLinks.querySelector('a').focus();
 });
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-  });
+function closeMenu() {
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target)) closeMenu();
 });
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Scroll-reveal: sections fade/slide in as they enter the viewport. The
-// hiding class only ever applies once JS has actually run (js-reveal-ready),
-// so a page with JS disabled or failed never leaves content stuck invisible.
-const revealEls = document.querySelectorAll('.reveal');
-if (revealEls.length) {
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    document.documentElement.classList.add('js-reveal-ready');
-    const revealGroups = new Map();
-    revealEls.forEach((el) => {
-      const index = revealGroups.get(el.parentElement) || 0;
-      el.style.transitionDelay = `${Math.min(index, 5) * 70}ms`;
-      revealGroups.set(el.parentElement, index + 1);
-    });
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-    revealEls.forEach((el) => revealObserver.observe(el));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    closeMenu();
+    menuToggle.focus();
   }
-}
+});
 
-// Dashboard mockup KPI numbers count up from 0 the first time they scroll into view.
-const kpiContainer = document.querySelector('.mock-kpis');
-if (kpiContainer && 'IntersectionObserver' in window) {
-  const kpiNumbers = kpiContainer.querySelectorAll('strong');
-  const animateCount = (el) => {
-    const target = parseInt(el.textContent, 10);
-    if (Number.isNaN(target)) return;
-    if (prefersReducedMotion) return;
-    const duration = 900;
-    const start = performance.now();
-    const step = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - (1 - progress) ** 3;
-      el.textContent = String(Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = String(target);
-    };
-    requestAnimationFrame(step);
-  };
-  const kpiObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      kpiNumbers.forEach(animateCount);
-      observer.disconnect();
-    });
+// Animate the handoff once, when it enters the viewport.
+const route = document.querySelector('.route');
+if (route && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    route.classList.add('in-view');
+    observer.disconnect();
   }, { threshold: 0.4 });
-  kpiObserver.observe(kpiContainer);
+  observer.observe(route);
 }
 
-// Subtle pointer-driven tilt on the laptop/phone mockup, desktop-with-mouse only.
-const heroVisual = document.querySelector('.hero-visual');
-const laptopShell = document.querySelector('.laptop-shell');
-const phoneShell = document.querySelector('.phone-shell');
-if (heroVisual && laptopShell && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  heroVisual.addEventListener('mousemove', (event) => {
-    const rect = heroVisual.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    laptopShell.style.transform = `rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg)`;
-    if (phoneShell) {
-      phoneShell.style.transform = `rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 11).toFixed(2)}deg) translateY(${(-py * 6).toFixed(2)}px)`;
-    }
-  });
-  heroVisual.addEventListener('mouseleave', () => {
-    laptopShell.style.transform = '';
-    if (phoneShell) phoneShell.style.transform = '';
+const orbit = document.querySelector('.orbit');
+const roles = orbit.querySelectorAll('button');
+function showPerspective(active) {
+  roles.forEach(button => {
+    button.setAttribute('aria-pressed', String(button === active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
   });
 }
+roles.forEach(button => button.addEventListener('click', () => showPerspective(button)));
+showPerspective(roles[0]);
+orbit.hidden = false;
+
+// The request stages remain readable when scripting is unavailable.
+document.querySelectorAll('[data-picker]').forEach((group) => {
+  const picker = group.querySelector('.picker');
+  const buttons = [...picker.querySelectorAll('button')];
+  function selectExample(active) {
+    for (const button of buttons) {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  buttons.forEach(button => button.addEventListener('click', () => selectExample(button)));
+  // Open on the staff side of the story and keep the preview language
+  // consistent across the two housekeeping stages.
+  const languages = group.querySelectorAll('[data-locale]');
+  const views = group.querySelectorAll('[data-view]');
+  languages.forEach(button => button.addEventListener('click', () => {
+    const locale = button.dataset.locale;
+    languages.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.locale === locale)));
+    views.forEach(view => { view.hidden = view.dataset.view !== locale; });
+  }));
+  group.querySelectorAll('.staff-locale').forEach(control => { control.hidden = false; });
+  selectExample(buttons[1]);
+  picker.hidden = false;
+});
 
 // ---------------------------------------------------------------------------
 // Early access form -> homisuite-app's early-access-signup Edge Function
@@ -212,13 +194,16 @@ if (earlyForm) {
 
     const listbox = document.createElement('ul');
     listbox.className = 'select-listbox';
+    listbox.id = select.name + '-options';
+    trigger.setAttribute('aria-controls', listbox.id);
+    if (labelSpan) listbox.setAttribute('aria-labelledby', labelSpan.id);
     listbox.setAttribute('role', 'listbox');
     if (isMultiple) listbox.setAttribute('aria-multiselectable', 'true');
     listbox.tabIndex = -1;
     listbox.setAttribute('aria-hidden', 'true');
 
     const placeholderOption = select.querySelector('option[value=""]');
-    const placeholderText = placeholderOption ? placeholderOption.textContent : 'Seleziona…';
+    const placeholderText = placeholderOption ? placeholderOption.textContent : (LANG === 'en' ? 'Select…' : 'Seleziona…');
     triggerText.textContent = placeholderText;
 
     Array.from(select.options).filter((opt) => opt.value !== '').forEach((opt, i) => {
@@ -291,7 +276,7 @@ if (earlyForm) {
         triggerText.textContent = selected[0].dataset.label;
         triggerText.classList.remove('is-placeholder');
       } else {
-        triggerText.textContent = `${selected.length} selezionati`;
+        triggerText.textContent = `${selected.length} ${LANG === "en" ? "selected" : "selezionati"}`;
         triggerText.classList.remove('is-placeholder');
       }
     };
@@ -389,7 +374,7 @@ if (earlyForm) {
     progressFill.style.width = stepNumber === 2 ? '100%' : '0%';
     progressLabel.textContent = STRINGS.step(stepNumber);
     setMessage('');
-    const focusTarget = stepNumber === 1 ? step1.querySelector('input') : step2.querySelector('.select-trigger, select');
+    const focusTarget = stepNumber === 1 ? step1.querySelector('input') : step2.querySelector('.select-trigger') || step2.querySelector('select');
     focusTarget?.focus();
   };
 
