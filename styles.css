@@ -1832,3 +1832,44 @@ details[open] summary::after {
 @media (prefers-reduced-motion: no-preference) {
   .origin h1 span { animation: appear .65s var(--ease-out); }
 }
+
+.brand-values dl {
+  margin: 32px 0 0;
+  counter-reset: principle;
+}
+.brand-values dl > div {
+  display: grid;
+  gap: 10px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+  counter-increment: principle;
+}
+.brand-values dt {
+  display: flex;
+  gap: 16px;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 550;
+  letter-spacing: -.04em;
+}
+.brand-values dt::before {
+  content: counter(principle, decimal-leading-zero);
+  color: var(--purple-2);
+  font-size: .85rem;
+  letter-spacing: normal;
+  padding-top: .35em;
+  min-width: 20px;
+}
+.brand-values dd {
+  margin: 0 0 0 36px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.brand-values dl > div:last-child dt { color: var(--purple-2); }
+@media (min-width: 760px) {
+  .brand-values dl > div {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8%;
+  }
+  .brand-values dd { margin: 0; }
+}
