@@ -30,13 +30,23 @@ const navLinks = document.querySelector('.nav-links');
 menuToggle?.addEventListener('click', () => {
   const open = navLinks.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (open) navLinks.querySelector('a').focus();
 });
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-  });
+function closeMenu() {
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target)) closeMenu();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    closeMenu();
+    menuToggle.focus();
+  }
 });
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -212,13 +222,16 @@ if (earlyForm) {
 
     const listbox = document.createElement('ul');
     listbox.className = 'select-listbox';
+    listbox.id = select.name + '-options';
+    trigger.setAttribute('aria-controls', listbox.id);
+    if (labelSpan) listbox.setAttribute('aria-labelledby', labelSpan.id);
     listbox.setAttribute('role', 'listbox');
     if (isMultiple) listbox.setAttribute('aria-multiselectable', 'true');
     listbox.tabIndex = -1;
     listbox.setAttribute('aria-hidden', 'true');
 
     const placeholderOption = select.querySelector('option[value=""]');
-    const placeholderText = placeholderOption ? placeholderOption.textContent : 'Seleziona…';
+    const placeholderText = placeholderOption ? placeholderOption.textContent : (LANG === 'en' ? 'Select…' : 'Seleziona…');
     triggerText.textContent = placeholderText;
 
     Array.from(select.options).filter((opt) => opt.value !== '').forEach((opt, i) => {
@@ -291,7 +304,7 @@ if (earlyForm) {
         triggerText.textContent = selected[0].dataset.label;
         triggerText.classList.remove('is-placeholder');
       } else {
-        triggerText.textContent = `${selected.length} selezionati`;
+        triggerText.textContent = `${selected.length} ${LANG === "en" ? "selected" : "selezionati"}`;
         triggerText.classList.remove('is-placeholder');
       }
     };
@@ -389,7 +402,7 @@ if (earlyForm) {
     progressFill.style.width = stepNumber === 2 ? '100%' : '0%';
     progressLabel.textContent = STRINGS.step(stepNumber);
     setMessage('');
-    const focusTarget = stepNumber === 1 ? step1.querySelector('input') : step2.querySelector('.select-trigger, select');
+    const focusTarget = stepNumber === 1 ? step1.querySelector('input') : step2.querySelector('.select-trigger') || step2.querySelector('select');
     focusTarget?.focus();
   };
 

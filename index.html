@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="homisuite è la suite operativa per hotel che centralizza richieste ospiti, turni, transfer, ristoranti ed esperienze in un unico spazio condiviso." />
-  <meta name="theme-color" content="#17182b" />
+  <meta name="theme-color" content="#16182b" />
   <meta name="color-scheme" content="light" />
   <title>homisuite — L’operatività dell’hotel, in un unico spazio</title>
   <link rel="canonical" href="https://www.homisuite.com/" />
@@ -30,9 +30,7 @@
   <meta name="twitter:description" content="homisuite è la suite operativa per hotel che centralizza richieste ospiti, turni, transfer, ristoranti ed esperienze in un unico spazio condiviso." />
   <meta name="twitter:image" content="https://www.homisuite.com/assets/og-image.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg" />
   <link rel="apple-touch-icon" href="/assets/brand/mark.svg" />
   <link rel="stylesheet" href="styles.css" />
@@ -57,8 +55,6 @@
   </script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
 
   <header class="site-header">
     <div class="container nav-wrap">
@@ -67,7 +63,7 @@
         <span>homisuite</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigazione principale">
+      <nav id="navigation" class="nav-links" aria-label="Navigazione principale">
         <a href="#prodotto">Prodotto</a>
         <a href="#moduli">Moduli</a>
         <a href="#come-funziona">Come funziona</a>
@@ -85,7 +81,7 @@
       </nav>
 
       <a class="button button-small button-primary" href="#early-access">Early access</a>
-      <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+      <button class="menu-toggle" aria-controls="navigation" aria-label="Menu" aria-expanded="false">
         <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
         <svg class="icon icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
       </button>
@@ -113,23 +109,19 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Mockup homisuite"><div class="hotel-bell" aria-hidden="true"><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><ellipse cx="80" cy="99" rx="72" ry="9" fill="#17182b" opacity=".14"/><path d="M12 91H148L154 100H6Z" fill="#17182b"/><path d="M20 88C20 52 43 31 80 31S140 52 140 88Z" fill="#b68b49"/><path d="M28 82C29 55 48 39 69 37C48 50 45 68 45 82Z" fill="#f3d9a1"/><path d="M76 30V17H84V30" fill="#a87b36"/><ellipse cx="80" cy="14" rx="15" ry="6" fill="#d9b574"/><rect x="14" y="86" width="132" height="7" rx="3" fill="#e2c183"/></svg></div>
-          <div class="multilingual-card glass-card">
-            <div class="round-icon"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></div>
-            <strong>Pensata anche per uno staff multilingue.</strong>
-            <p>Un’interfaccia chiara, leggibile e adatta alla collaborazione quotidiana tra team diversi.</p>
-          </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img class="hotel-bell" width="600" height="548" src="/assets/bell.webp" alt="">
 
           <div class="laptop-shell">
             <div class="screen">
               <aside class="mock-sidebar">
                 <div class="mock-brand"><img src="/assets/brand/mark-dark.svg" alt=""><span>homisuite</span></div>
-                <button class="mock-nav active">Home</button>
-                <button class="mock-nav">Housekeeping</button>
-                <button class="mock-nav">Turni</button>
-                <button class="mock-nav">Transfer</button>
-                <button class="mock-nav">Team</button>
-                <button class="mock-nav">Impostazioni</button>
+                <div class="mock-nav active">Home</div>
+                <div class="mock-nav">Housekeeping</div>
+                <div class="mock-nav">Turni</div>
+                <div class="mock-nav">Transfer</div>
+                <div class="mock-nav">Team</div>
+                <div class="mock-nav">Impostazioni</div>
               </aside>
 
               <div class="mock-main">
@@ -157,7 +149,6 @@
                 </div>
               </div>
             </div>
-            <div class="laptop-base"></div>
           </div>
 
           <div class="phone-shell">
@@ -180,6 +171,7 @@
 
     <section id="prodotto" class="section section-tight">
       <div class="container intro-grid">
+        <img class="reception" src="/assets/reception.webp" srcset="/assets/reception-small.webp 640w, /assets/reception.webp 1440w" sizes="(min-width: 760px) 42vw, 100vw" width="1440" height="960" loading="lazy" alt="">
         <div>
           <span class="section-label">COS’È HOMISUITE</span>
           <h2>Un unico spazio per il lavoro quotidiano dell’hotel.</h2>
@@ -204,36 +196,218 @@
         <div class="module-grid">
           <article class="module-card reveal">
             <div class="module-icon"><svg class="icon icon-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></div>
-            <div><h3>Shift Planner</h3><p>Turni, disponibilità e cambi in un unico calendario condiviso.</p></div>
-            <span class="card-arrow"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
+            <div><h3>Shift Planner <span class="availability">Disponibile</span></h3><p>Turni, disponibilità e cambi in un unico calendario condiviso.</p></div>
           </article>
           <article class="module-card reveal">
             <div class="module-icon"><svg class="icon icon-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></div>
-            <div><h3>Guest Requests</h3><p>Le richieste degli ospiti arrivano al team giusto, senza passaggi confusi.</p></div>
-            <span class="card-arrow"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
+            <div><h3>Guest Requests <span class="availability">Disponibile</span></h3><p>Le richieste degli ospiti arrivano al team giusto, senza passaggi confusi.</p></div>
           </article>
           <article class="module-card reveal">
             <div class="module-icon"><svg class="icon icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg></div>
-            <div><h3>Restaurants & Experiences</h3><p>Prenotazioni di ristoranti, attività ed esperienze gestite in modo semplice.</p></div>
-            <span class="card-arrow"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
+            <div><h3>Restaurants & Experiences <span class="availability">Disponibile</span></h3><p>Prenotazioni di ristoranti, attività ed esperienze gestite in modo semplice.</p></div>
           </article>
           <article class="module-card reveal">
             <div class="module-icon"><svg class="icon icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></div>
-            <div><h3>Transfer</h3><p>Pickup, driver e corse operative senza messaggi sparsi.</p></div>
-            <span class="card-arrow"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
+            <div><h3>Transfer <span class="availability">Disponibile</span></h3><p>Pickup, driver e corse operative senza messaggi sparsi.</p></div>
           </article>
           <article class="module-card module-card--wide reveal">
             <div class="module-icon"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></div>
-            <div><h3>Smart Inbox <span class="module-badge">In arrivo</span></h3><p>Le email degli ospiti diventano bozze di risposta pronte, con richieste, transfer e prenotazioni già impostate.</p></div>
-            <span class="card-arrow"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
+            <div><h3>Smart Inbox <span class="module-badge">In sviluppo</span></h3><p>Le email degli ospiti diventano bozze di risposta pronte, con richieste, transfer e prenotazioni già impostate.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section connected-section"><div class="container"><span class="section-label">CONNECTED BY DESIGN</span><h2>Inserisci una volta. Condividi ovunque.</h2><p>La nostra direzione: collegare richieste, prenotazioni e messaggistica, riducendo la duplicazione dei dati e preparando automaticamente le comunicazioni.</p><div class="connected-flow" aria-label="Esempio di flusso previsto"><div><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></g></svg><small>01</small><strong>Richiesta ospite</strong></div><div><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M6 13h12"/></g></svg><small>02</small><strong>Prenotazione transfer</strong></div><div><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14 M3 3h4v4H3z M17 17h4v4h-4z"/></g></svg><small>03</small><strong>Condivisione partner</strong></div><div><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z M4 6l8 7 8-7"/></g></svg><small>04</small><strong>Conferma e messaggistica</strong></div></div><p class="development-note">Flusso illustrativo: alcune integrazioni sono in sviluppo.</p><div class="connected-grid"><article><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z"/></g></svg><h3>Modulare per natura</h3><p>Diversi strumenti per richieste, turni, housekeeping e servizi. Un ambiente condiviso, senza complessità inutili.</p></article><article><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12v9H8l-5 4z M16 10h5v10h-8"/></g></svg><h3>Lingue diverse. Un solo team.</h3><p>Interfacce chiare e multilingue per ridurre le barriere linguistiche tra colleghi.</p></article><article><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z M14 14h6v6h-6z M10 7h7v7 M7 10v7h7"/></g></svg><h3>Oltre i confini dell’hotel</h3><p>La condivisione in tempo reale delle prenotazioni con autisti, ristoranti e partner è parte della direzione di sviluppo.</p></article><article><svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="18" fill="#D9B3F2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#16182B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-3a8 8 0 0 1 16 0v3"/></g></svg><h3>Progettata per le persone</h3><p>Azioni riconoscibili e percorsi semplici, anche per chi ha poca familiarità con gli strumenti digitali.</p></article></div></div></section>
-<section class="section integration-section"><div class="container"><span class="section-label">FLEXIBLE BY DESIGN</span><h2>Inizia semplice. Evolvi quando vuoi.</h2><p>Homisuite è progettata per adattarsi al livello di digitalizzazione del tuo hotel, senza obbligarti a sostituire il PMS o a integrare tutti i sistemi fin dal primo giorno.</p><div class="integration-grid"><article><small>01 · Manuale</small><h3>Pronto a partire.</h3><p>Utilizzo autonomo dei moduli, senza necessità di integrare il PMS.</p></article><article><small>02 · Assistito</small><h3>Meno operazioni ripetitive.</h3><p>Importazioni e automazioni per ridurre l’inserimento manuale, mantenendo il controllo dello staff.</p></article><article><small>03 · Integrato</small><h3>Un ecosistema connesso.</h3><p>Integrazione con PMS e sistemi compatibili per sincronizzare dati e flussi operativi.</p></article></div><p class="development-note">I livelli descrivono l’architettura prevista del prodotto. Disponibilità delle automazioni e integrazioni PMS soggetta allo sviluppo e alla compatibilità dei sistemi.</p></div></section>
-<section id="come-funziona" class="section process-section">
+    <section class="section connected-section">
+      <div class="container">
+        <span class="section-label">CONNECTED BY DESIGN</span>
+        <h2>Inserisci una volta. Condividi ovunque.</h2>
+        <p>
+          La nostra direzione: collegare richieste, prenotazioni e messaggistica, riducendo la duplicazione dei
+          dati e preparando automaticamente le comunicazioni.
+        </p>
+        <div role="group" class="connected-flow" aria-label="Esempio di flusso previsto">
+          <div>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5" />
+              </g>
+            </svg>
+            <small>01</small>
+            <strong>Richiesta ospite</strong>
+          </div>
+          <div>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M6 13h12" />
+              </g>
+            </svg>
+            <small>02</small>
+            <strong>Prenotazione transfer</strong>
+          </div>
+          <div>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14 M5 12h14 M3 3h4v4H3z M17 17h4v4h-4z" />
+              </g>
+            </svg>
+            <small>03</small>
+            <strong>Invio al partner</strong>
+          </div>
+          <div>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 5h16v14H4z M4 6l8 7 8-7" />
+              </g>
+            </svg>
+            <small>04</small>
+            <strong>Messaggio di conferma</strong>
+          </div>
+        </div>
+        <p class="development-note">Flusso illustrativo: alcune integrazioni sono in sviluppo.</p>
+        <div class="connected-grid">
+          <article>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z" />
+              </g>
+            </svg>
+            <h3>Modulare per natura</h3>
+            <p>
+              Diversi strumenti per richieste, turni, housekeeping e servizi. Un ambiente condiviso, senza
+              complessità inutili.
+            </p>
+          </article>
+          <article>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5h12v9H8l-5 4z M16 10h5v10h-8" />
+              </g>
+            </svg>
+            <h3>Lingue diverse. Un solo team.</h3>
+            <p>Interfacce chiare e multilingue per ridurre le barriere linguistiche tra colleghi.</p>
+          </article>
+          <article>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 4h6v6H4z M14 14h6v6h-6z M10 7h7v7 M7 10v7h7" />
+              </g>
+            </svg>
+            <h3>Oltre i confini dell’hotel</h3>
+            <p>
+              La condivisione in tempo reale delle prenotazioni con autisti, ristoranti e partner è parte della
+              direzione di sviluppo.
+            </p>
+          </article>
+          <article>
+            <svg class="connection-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="18" />
+              <g
+                transform="translate(14 14) scale(1.5)"
+                fill="none"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M4 21v-3a8 8 0 0 1 16 0v3" />
+              </g>
+            </svg>
+            <h3>Progettata per le persone</h3>
+            <p>
+              Azioni riconoscibili e percorsi semplici, anche per chi ha poca familiarità con gli strumenti
+              digitali.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section integration-section">
+      <div class="container">
+        <span class="section-label">FLEXIBLE BY DESIGN</span>
+        <h2>Inizia semplice. Evolvi quando vuoi.</h2>
+        <p>
+          Homisuite è progettata per adattarsi al livello di digitalizzazione del tuo hotel, senza obbligarti a
+          sostituire il PMS o a integrare tutti i sistemi fin dal primo giorno.
+        </p>
+        <div class="integration-grid">
+          <article>
+            <small>01 · Manuale</small>
+            <span class="phase">Disponibile</span>
+            <h3>Pronto a partire.</h3>
+            <p>Utilizzo autonomo dei moduli, senza necessità di integrare il PMS.</p>
+          </article>
+          <article>
+            <small>02 · Assistito</small>
+            <span class="phase">In sviluppo</span>
+            <h3>Meno operazioni ripetitive.</h3>
+            <p>
+              Importazioni e automazioni per ridurre l’inserimento manuale, mantenendo il controllo dello staff.
+            </p>
+          </article>
+          <article>
+            <small>03 · PMS</small>
+            <span class="phase">In sviluppo</span>
+            <h3>Un ecosistema connesso.</h3>
+            <p>Integrazione con PMS e sistemi compatibili per sincronizzare dati e flussi operativi.</p>
+          </article>
+        </div>
+        <p class="development-note">
+          I livelli descrivono l’architettura prevista del prodotto. Disponibilità delle automazioni e
+          integrazioni PMS soggetta allo sviluppo e alla compatibilità dei sistemi.
+        </p>
+      </div>
+    </section>
+
+    <section id="come-funziona" class="section process-section">
       <div class="container">
         <div class="section-heading single">
           <div><span class="section-label">COME FUNZIONA</span><h2>Da richiesta a completamento, senza perdere il filo.</h2></div>
