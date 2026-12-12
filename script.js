@@ -60,7 +60,7 @@ if (route && 'IntersectionObserver' in window) {
   observer.observe(route);
 }
 
-// Both sets of examples remain readable when scripting is unavailable.
+// The request stages remain readable when scripting is unavailable.
 document.querySelectorAll('[data-picker]').forEach((group) => {
   const picker = group.querySelector('.picker');
   const buttons = [...picker.querySelectorAll('button')];
