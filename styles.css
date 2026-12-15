@@ -2061,7 +2061,7 @@ details[open] summary::after {
   transition: background-color .2s, color .2s;
 }
 .social-links a:is(:hover, :focus-visible) {
-  background: var(--mist, #F1F0F8);
+  background: var(--lavender);
   color: var(--purple-2);
 }
 @media (min-width: 600px) and (max-width: 1120px) {
