@@ -632,6 +632,7 @@ fieldset.form-step {
 }
 .footer-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 28px;
   color: var(--muted);
   font-size: 0.84rem;
@@ -2047,4 +2048,22 @@ details[open] summary::after {
   details[open] .ride-flow li { animation: rise .4s var(--ease-out) backwards; }
   details[open] .ride-flow li:nth-child(2) { animation-delay: .08s; }
   details[open] .ride-flow li:last-child { animation-delay: .16s; }
+}
+
+.social-links { display: flex; }
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--navy);
+  border-radius: 50%;
+  transition: background-color .2s, color .2s;
+}
+.social-links a:is(:hover, :focus-visible) {
+  background: var(--lavender);
+  color: var(--purple-2);
+}
+@media (min-width: 600px) and (max-width: 1120px) {
+  .social-links { order: 1; flex-basis: 100%; }
 }

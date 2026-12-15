@@ -27,13 +27,7 @@ Il file usa placeholder in stile `{{variabile}}` da sostituire prima dell'invio:
 |----------------|---------------------------------------------------------------------------|
 | `{{hotel_name}}` | Nome della struttura, dal campo `hotel_name` del form                   |
 
-Il logo **non è più un placeholder**: punta già a
-`https://cdn.jsdelivr.net/gh/Absnautilus/Homisuite-landing@main/assets/homisuite-icon-256.png`,
-servito via jsDelivr direttamente dal repo pubblico — funziona da subito,
-senza bisogno di un dominio o di un deploy proprio. Quando homisuite avrà un
-hosting per gli asset sul proprio dominio (es. `homisuite.com/...`), è
-consigliabile spostarci il riferimento per non dipendere da GitHub/jsDelivr,
-ma non è bloccante.
+Il logo è disponibile su https://www.homisuite.com/assets/homisuite-icon-256.png?v=2 dopo la pubblicazione.
 
 Il subject consigliato per l'invio: **"Richiesta ricevuta — homisuite early access"**.
 Il mittente è **`info@homisuite.com`** (lo stesso indirizzo che riceve la notifica interna).
