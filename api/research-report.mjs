@@ -11,7 +11,7 @@ export default async function handler(req,res){
  if(!b||JSON.stringify(b).length>12000||b.website||typeof b.email!=="string"||b.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)||b.noticeVersion!=="0.1"||typeof b.marketing!=="boolean")return res.status(400).json({error:"Invalid submission"});
  const result=scoreAssessment(b.answers,b.locale);
  if(result.dimensions.some(d=>d.score===null))return res.status(400).json({error:"Answer at least one question per dimension"});
- const response=await fetch(url+"/rest/v1/rpc/research_submit",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_email:b.email.trim().toLowerCase(),p_locale:b.locale,p_answers:b.answers,p_scores:result,p_marketing:b.marketing})});
+ const response=await fetch(url+"/rest/v1/rpc/research_submit",{method:"POST",headers:{apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key}),"Content-Type":"application/json"},body:JSON.stringify({p_email:b.email.trim().toLowerCase(),p_locale:b.locale,p_answers:b.answers,p_scores:result,p_marketing:b.marketing})});
  if(!response.ok)return res.status(503).json({error:"Unable to save"});
  const id=await response.json();
  if(!id)return res.status(429).json({error:"Please try again later"});
