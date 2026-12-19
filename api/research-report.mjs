@@ -15,7 +15,7 @@ export default async function handler(req,res){
  if(!response.ok)return res.status(503).json({error:"Unable to save"});
  const id=await response.json();
  if(!id)return res.status(429).json({error:"Please try again later"});
- await sendResearchReport({email:b.email,locale:b.locale,score:result.score,dimensions:result.dimensions,idempotencyKey:"research-"+id});
+ await sendResearchReport({email:b.email,locale:b.locale,score:result.score,dimensions:result.dimensions,marketing:b.marketing,idempotencyKey:"research-"+id});
  return res.status(200).json(result);
  }catch{return res.status(400).json({error:"Unable to complete request"});}
 }
