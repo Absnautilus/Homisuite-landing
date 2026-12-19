@@ -1,0 +1,15 @@
+name: Research tests
+on: [push, pull_request]
+jobs:
+  scoring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test lib/research-score.test.mjs
+      - run: node --check api/research-report.mjs && node --check lib/research-mail.mjs
+
+      - run: node --test lib/assessment-report.test.mjs
+      - run: node --check api/assessment-report.mjs && node --input-type=module --check < research/assessment-v2.js
