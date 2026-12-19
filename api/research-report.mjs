@@ -9,6 +9,7 @@ export default async function handler(req,res){
  try{
  const b=typeof req.body==="string"?JSON.parse(req.body):req.body;
  if(!b||JSON.stringify(b).length>12000||b.website||typeof b.email!=="string"||b.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)||b.noticeVersion!=="0.1"||typeof b.marketing!=="boolean")return res.status(400).json({error:"Invalid submission"});
+ if(process.env.VERCEL_ENV==="preview" && b.email.trim().toLowerCase()!==process.env.RESEARCH_TEST_EMAIL)return res.status(403).json({error:"Preview restricted"});
  const result=scoreAssessment(b.answers,b.locale);
  if(result.dimensions.some(d=>d.score===null))return res.status(400).json({error:"Answer at least one question per dimension"});
  const response=await fetch(url+"/rest/v1/rpc/research_submit",{method:"POST",headers:{apikey:key,...(key.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+key}),"Content-Type":"application/json"},body:JSON.stringify({p_email:b.email.trim().toLowerCase(),p_locale:b.locale,p_answers:b.answers,p_scores:result,p_marketing:b.marketing})});
