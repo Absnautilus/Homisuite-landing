@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/research/assessment/",
+      "destination": "/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/research/assessment-v2/",
+      "destination": "/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/en/research/assessment/",
+      "destination": "/en/assessment/",
+      "permanent": false
+    },
+    {
+      "source": "/en/research/assessment-v2/",
+      "destination": "/en/assessment/",
+      "permanent": false
+    }
+  ]
+}
